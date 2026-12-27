@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mela Modeline - AI Fashion Platform | One custom piece or your own fashion brand</title>
-<meta name="description" content="Mela Modeline is an AI fashion platform: create one custom piece or launch your own fashion brand. Idea, AI design, 3D preview, on-demand production, delivery. Demo version.">
+<meta name="description" content="Mela Modeline is an AI fashion platform: create one custom piece or launch your own fashion brand. Idea, AI design, virtual try-on - see yourself wearing it, 3D preview, on-demand production, delivery. Demo version, no sign in needed.">
 <meta property="og:title" content="Mela Modeline - AI Fashion Platform">
-<meta property="og:description" content="One custom piece or your own fashion brand. AI design, 3D preview, production on demand, global delivery.">
+<meta property="og:description" content="One custom piece or your own fashion brand. AI design, virtual try-on - see yourself wearing it before it is made, production on demand, global delivery.">
 <meta property="og:image" content="https://melamodeline.com/banner.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#e60073">
@@ -75,7 +75,7 @@ section{padding:74px 0}
 .card:hover{transform:translateY(-5px);box-shadow:0 24px 50px rgba(143,0,71,.14)}
 .card .ic{font-size:30px;margin-bottom:14px}
 .card h3{font-size:23px;margin:0 0 10px}.card p{color:var(--muted);line-height:1.65}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center;position:relative}
 .step b{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(120deg,var(--pink),var(--pink2));color:#fff}
 .step.active{border-color:var(--pink);box-shadow:0 16px 36px rgba(230,0,115,.22);transform:translateY(-5px)}
@@ -158,7 +158,20 @@ table.tech{width:100%;border-collapse:collapse}table.tech td{border-bottom:1px s
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;z-index:120;font-weight:700;transition:.4s;box-shadow:0 18px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 .toast.on{transform:translate(-50%,0)}
 @media(max-width:960px){.hero-grid,.grid2,.founder{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.nav nav{display:none}.foot{grid-template-columns:1fr 1fr}.designs{grid-template-columns:1fr}.fc1{left:6px}.fc2{right:6px}}
-@media(max-width:560px){.steps{grid-template-columns:1fr}.brand span{display:none}.hero{padding-top:36px}section{padding:52px 0}.studio{padding:22px}}
+.tryon-stage{position:relative;width:250px;height:370px;margin:auto}
+.tryon-stage .person{position:absolute;inset:0;width:100%;height:100%}
+.tryon-stage .worn{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:205px}
+.tryon-stage .worn svg{width:100%;height:auto;filter:drop-shadow(0 18px 20px rgba(143,0,71,.28))}
+.demo-status{font-weight:800;color:var(--deep);min-height:24px;margin-top:14px}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.brand span{display:none}.hero{padding-top:36px}section{padding:52px 0}.studio{padding:22px}
+.nav{height:auto;min-height:64px;flex-wrap:wrap;gap:8px;padding:10px 0}
+.nav .brand img{width:38px;height:38px}
+select.sel{padding:7px 5px;font-size:13px}
+.icon-btn{width:40px;height:40px}
+#authArea{display:flex;gap:7px;flex-wrap:wrap}
+#authArea .btn{padding:9px 13px;font-size:13px}
+.hero-ctas .btn{flex:1 1 100%;padding:16px 20px;font-size:16px}
+#chatFab{right:14px;bottom:14px;padding:15px 18px}}
 </style>
 </head>
 <body>
@@ -166,7 +179,7 @@ table.tech{width:100%;border-collapse:collapse}table.tech td{border-bottom:1px s
 <header><div class="wrap nav">
 <a class="brand" href="#"><img src="logo.jpg" alt="Mela Modeline logo"><span>Mela Modeline</span></a>
 <nav>
-<a href="#offers" data-i="navOffers"></a><a href="#demo" data-i="navDemo"></a><a href="#studio" data-i="navStudio"></a><a href="#examples" data-i="navExamples"></a><a href="#faq" data-i="navFaq"></a>
+<a href="#offers" data-i="navOffers"></a><a href="#demo" onclick="openDemo();return false" data-i="navDemo"></a><a href="#studio" data-i="navStudio"></a><a href="#examples" data-i="navExamples"></a><a href="#faq" data-i="navFaq"></a>
 </nav>
 <select class="sel" id="langSel" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option></select>
 <select class="sel" id="curSel" aria-label="Currency"><option value="EUR">EUR €</option><option value="USD">USD $</option><option value="GBP">GBP £</option></select>
@@ -184,7 +197,7 @@ table.tech{width:100%;border-collapse:collapse}table.tech td{border-bottom:1px s
 <div class="hero-ctas">
 <button class="btn btn-p" onclick="startAssistant('piece')" data-i="ctaPiece"></button>
 <button class="btn btn-o" onclick="startAssistant('brand')" data-i="ctaBrand"></button>
-<a class="btn btn-o" href="#demo" data-i="ctaDemo"></a>
+<button class="btn btn-o" onclick="openDemo()" data-i="ctaDemo"></button>
 </div>
 <p class="demo-note" data-i="demoNote"></p>
 </div>
@@ -204,9 +217,11 @@ table.tech{width:100%;border-collapse:collapse}table.tech td{border-bottom:1px s
 <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
 
 <section id="demo"><div class="wrap">
-<div class="sec-head reveal"><span class="tag" data-i="demoTag"></span><h2 data-i="demoH"></h2><p data-i="demoP"></p>
-<button class="btn btn-p" id="playDemo" data-i="playDemo"></button></div>
+<div class="sec-head"><span class="tag" data-i="demoTag"></span><h2 data-i="demoH"></h2><p data-i="demoP"></p>
+<button class="btn btn-p" id="playDemo" onclick="playDemoJourney()" data-i="playDemo"></button>
+<p class="demo-status" id="demoStatus"></p></div>
 <div class="steps" id="demoSteps"></div>
+<div style="text-align:center;margin-top:28px"><button class="btn btn-p" onclick="startAssistant('piece')" data-i="ctaPiece"></button> <button class="btn btn-o" onclick="demoLogin()" data-i="demoEnter"></button></div>
 </div></section>
 
 <section id="offers" style="padding-top:10px"><div class="wrap">
@@ -251,6 +266,7 @@ table.tech{width:100%;border-collapse:collapse}table.tech td{border-bottom:1px s
 <button class="btn btn-o btn-s" onclick="addSelectedToCart(true)" data-i="viewBuy"></button>
 <button class="btn btn-o btn-s" onclick="shareSelected()" data-i="share"></button>
 <button class="btn btn-o btn-s" onclick="open3D(selectedDesign)" data-i="view3d"></button>
+<button class="btn btn-p btn-s" onclick="openTryOn(selectedDesign)" data-i="tryOn"></button>
 <button class="btn btn-o btn-s" onclick="openTech(selectedDesign)" data-i="techSheet"></button>
 <button class="btn btn-o btn-s" onclick="saveProject(selectedDesign)" data-i="saveProject"></button>
 </div>
@@ -280,7 +296,7 @@ table.tech{width:100%;border-collapse:collapse}table.tech td{border-bottom:1px s
 <div class="foot">
 <div><div class="brand" style="color:#fff"><img src="logo.jpg" alt="Mela Modeline logo"><span>Mela Modeline</span></div>
 <p data-i="footP"></p></div>
-<div><h4 data-i="footPlatform"></h4><a href="#offers" data-i="navOffers"></a><a href="#demo" data-i="navDemo"></a><a href="#studio" data-i="navStudio"></a><a href="#examples" data-i="navExamples"></a></div>
+<div><h4 data-i="footPlatform"></h4><a href="#offers" data-i="navOffers"></a><a href="#demo" onclick="openDemo();return false" data-i="navDemo"></a><a href="#studio" data-i="navStudio"></a><a href="#examples" data-i="navExamples"></a></div>
 <div><h4 data-i="footLegal"></h4><a href="mentions-legales.html" data-i="legalNotice"></a><a href="cgv.html" data-i="terms"></a><a href="confidentialite.html" data-i="privacy"></a><a href="cookies.html">Cookies</a><a href="retours.html" data-i="returns"></a></div>
 <div><h4>Contact</h4><a href="contact.html">Contact</a><a href="mailto:contact@melamodeline.com">contact@melamodeline.com</a><p data-i="footDemo"></p></div>
 </div>
@@ -306,6 +322,8 @@ table.tech{width:100%;border-collapse:collapse}table.tech td{border-bottom:1px s
 <div class="modal" id="authModal"><div class="modal-card"><button class="x" onclick="closeAll()">✕</button>
 <h3 class="serif" style="font-size:28px;margin-top:0" id="authTitle"></h3>
 <p><span class="tag" data-i="authDemo"></span></p>
+<button class="btn btn-p" style="width:100%;margin-bottom:16px" onclick="demoLogin()" data-i="demoEnter"></button>
+<p style="text-align:center;color:var(--muted);margin:0 0 14px" data-i="demoOr"></p>
 <div class="tabs"><button id="tabIn" onclick="setAuthMode('in')"></button><button id="tabUp" onclick="setAuthMode('up')"></button></div>
 <form id="authForm">
 <div id="nameWrap"><label class="lab" data-i="nameLab"></label><input class="inp" id="authName" autocomplete="name"></div>
@@ -350,23 +368,23 @@ const money=eur=>{const v=eur*RATES[currency];return currency==="EUR"?v.toFixed(
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function bump(k){const s=store.get("mm_stats",{designs:0,carts:0,orders:0,abandons:0,shares:0});s[k]=(s[k]||0)+1;store.set("mm_stats",s)}
 const I={
-en:{navOffers:"Offers",navDemo:"Demo",navStudio:"AI Studio",navExamples:"Examples",navFaq:"FAQ",eyebrow:"AI Fashion Platform",h1a:"One custom piece or",h1b:"your own fashion brand",lead:"Describe your idea. Mela designs it with AI, shows it in 3D, then Mela Modeline handles fabric suppliers, sewing workshops and delivery to your door, anywhere in the world.",ctaPiece:"Create one piece",ctaBrand:"Launch my brand",ctaDemo:"▶ Watch the demo",demoNote:"Demo version: designs, prices and orders are simulated. No real payment is taken.",fc1:"AI design in seconds",fc1s:"3 concepts, then refine by chat",fc2:"3D preview",fc2s:"Rotate your piece before production",
-typeLines:["A silk dress for a wedding...","A streetwear hoodie with my logo...","My own fashion brand, from zero...","A blazer cut exactly to my size..."],
-marquee:["AI Design","3D Preview","Custom Piece","Brand Launch","On-Demand Production","Global Delivery","Perfect Fit","Zero Stock Waste"],
-demoTag:"Interactive demo",demoH:"See how Mela Modeline works",demoP:"Five steps, from your idea to your door. Press play and watch the journey.",playDemo:"▶ Play the demo journey",
-demoSteps:[["💡","Your idea","Tell Mela: one piece or your own brand."],["🤖","AI design","3 design concepts generated for you."],["👗","3D preview","Rotate it, check the fit, adjust by chat."],["🧵","Production","Fabric, sewing workshop and quality check handled by Mela Modeline."],["🌍","Delivery","Tracked delivery to your door, worldwide."]],
+en:{navOffers:"Offers",navDemo:"Demo",navStudio:"AI Studio",navExamples:"Examples",navFaq:"FAQ",eyebrow:"AI Fashion Platform",h1a:"One custom piece or",h1b:"your own fashion brand",lead:"Describe your idea. Mela designs it with AI, lets you see yourself wearing it with virtual try-on, then Mela Modeline handles fabric suppliers, sewing workshops and delivery to your door, anywhere in the world.",ctaPiece:"Create one piece",ctaBrand:"Launch my brand",ctaDemo:"▶ Watch the demo - no sign in",demoNote:"Demo version, open to everyone: no sign in needed to watch the demo or chat with Mela. Designs, prices and orders are simulated. No real payment is taken.",demoEnter:"✦ Enter the demo in one click",demoOr:"or use your demo account below",tryOn:"👗 See yourself wearing it (demo)",tryOnH:"Virtual try-on (demo)",tryOnP:"See yourself wearing your piece before it is made. This demo shows the piece on an avatar in your size - a simulation, not yet a body-accurate rendering of your photo.",fc1:"AI design in seconds",fc1s:"3 concepts, then refine by chat",fc2:"Virtual try-on",fc2s:"See yourself wearing it before it is made",
+typeLines:["See yourself wearing it before it is made...","A silk dress for a wedding...","A streetwear hoodie with my logo...","My own fashion brand, from zero...","A blazer cut exactly to my size..."],
+marquee:["AI Design","Virtual Try-On","See Yourself Wearing It","3D Preview","Custom Piece","Brand Launch","On-Demand Production","Global Delivery","Perfect Fit","Zero Stock Waste"],
+demoTag:"Interactive demo",demoH:"See how Mela Modeline works",demoP:"Six steps, from your idea to your door - including virtual try-on, so you see yourself wearing your piece before it is made. No sign in needed, just press play.",playDemo:"▶ Play the demo journey",
+demoSteps:[["💡","Your idea","Tell Mela: one piece or your own brand."],["🤖","AI design","3 design concepts generated for you."],["👗","3D preview","Rotate it, check the fit, adjust by chat."],["🪞","Virtual try-on","See yourself wearing it on an avatar in your size, before production."],["🧵","Production","Fabric, sewing workshop and quality check handled by Mela Modeline."],["🌍","Delivery","Tracked delivery to your door, worldwide."]],
 offersTag:"Two offers",offersH:"Choose your path",offersP:"One unique piece made for you, or a complete fashion brand launched with AI.",demoPriceTag:"Demo price - simulated",
-offer1H:"One custom piece",offer1P:"A garment designed with AI, cut to your measurements, produced on demand and delivered to you.",offer1List:["AI design with 3 concepts","Size help, even if you do not know your size","3D preview before production","Fabric and workshop handled for you"],offer1Delay:"Demo delay: 10 to 15 days (simulated).",
+offer1H:"One custom piece",offer1P:"A garment designed with AI, cut to your measurements, produced on demand and delivered to you.",offer1List:["AI design with 3 concepts","Size help, even if you do not know your size","Virtual try-on: see yourself wearing it before it is made","3D preview before production","Fabric and workshop handled for you"],offer1Delay:"Demo delay: 10 to 15 days (simulated).",
 offer2H:"Your own fashion brand",offer2P:"Name, logo, visual identity and a first collection, designed with AI and produced on demand. No stock, no waste.",offer2List:["Brand name and logo concepts","Visual identity and colour palette","First collection designed with AI","Production and delivery managed end to end"],offer2Delay:"Demo delay: launch plan in 3 to 5 weeks (simulated).",
 feat1H:"AI assistant Mela",feat1P:"One question at a time, in your language. Mela understands your style, your size and your budget.",feat2H:"We handle production",feat2P:"Fabric suppliers, sewing workshops, quality control and delivery companies: Mela Modeline manages everything to the final client.",feat3H:"Worldwide, on demand",feat3P:"For individuals, creators and independent brands everywhere. Produced only when ordered, so nothing is wasted.",
-studioTag:"AI Studio - demo",studioH:"Generate your design",studioP:"Describe your piece. The demo studio instantly draws 3 concepts you can rotate in 3D, share, save and add to the demo cart.",
+studioTag:"AI Studio - demo",studioH:"Generate your design",studioP:"Describe your piece. The demo studio instantly draws 3 concepts you can see yourself wearing with virtual try-on, rotate in 3D, share, save and add to the demo cart.",
 promptLab:"Describe your piece",promptPh:"e.g. Pink silk midi dress with puff sleeves for a wedding",typeLab:"Garment type",fabricLab:"Fabric",colorLab:"Colour",sizeLab:"Size",styleLab:"Style",qtyLab:"Quantity",generate:"✦ Generate 3 designs (demo)",
 addCart:"Add to cart (demo)",viewBuy:"View & Buy (demo)",share:"Share Design",view3d:"3D preview",techSheet:"Workshop tech sheet",saveProject:"Save project",
 exTag:"Examples",exH:"Example creations",exP:"These are demo examples created with the studio, shown to illustrate the service. Prices are simulated.",exampleTag:"Example - demo",
 founderRole:"Founder of Mela Modeline",founderTag:"The founder",founderH:"Fashion, reimagined with AI",founderP:"I created Mela Modeline so anyone, anywhere, can wear a piece made only for them, or launch their own fashion brand without stock, without a factory, and without guessing their size. You bring the idea. Mela designs it. We handle fabric, sewing and delivery to your door.",talkAssistant:"Talk to Mela, the AI assistant",
 faqH:"Questions, answered",
-faq:[["Is this a real shop?","This is the demo version of Mela Modeline. Designs, prices, delays and orders are simulated and no real payment is taken. The full service is being prepared."],["How does the AI assistant work?","Mela asks one question at a time: piece or brand, then type, occasion, style, size, fabric, colour, measurements, budget and date. She then proposes 3 designs you can modify with a simple sentence."],["I do not know my size. What can I do?","Tell Mela the brand and size of clothes you already wear, and she estimates your size. You can also give your measurements for a perfect fit."],["Who makes and delivers my piece?","Mela Modeline takes care of fabric suppliers, sewing workshops, quality control and delivery companies, and manages everything through to you, the final client."],["Can Mela copy a famous brand design or logo?","No. Mela creates original designs only and refuses to copy existing brand logos or models. Your piece and your brand stay uniquely yours."]],
-footP:"AI fashion platform: one custom piece or your own fashion brand, designed with AI, previewed in 3D, produced on demand and delivered worldwide.",footPlatform:"Platform",footLegal:"Legal",legalNotice:"Legal notice",terms:"Terms of sale",privacy:"Privacy",returns:"Returns",footDemo:"Demo version: no real payment is taken.",footStatus:"Demo online - simulated orders",
+faq:[["Is this a real shop?","This is the demo version of Mela Modeline. Designs, prices, delays and orders are simulated and no real payment is taken. The full service is being prepared."],["How does the AI assistant work?","Mela asks one question at a time: piece or brand, then type, occasion, style, size, fabric, colour, measurements, budget and date. She then proposes 3 designs you can modify with a simple sentence."],["I do not know my size. What can I do?","Tell Mela the brand and size of clothes you already wear, and she estimates your size. You can also give your measurements for a perfect fit."],["Who makes and delivers my piece?","Mela Modeline takes care of fabric suppliers, sewing workshops, quality control and delivery companies, and manages everything through to you, the final client."],["Can I see myself wearing my piece before it is made?","Yes. With virtual try-on, Mela shows your piece on an avatar in your size so you can check the look and fit before production. In this demo it is a simulation; the full version will use your photo and measurements for a closer preview."],["Can Mela copy a famous brand design or logo?","No. Mela creates original designs only and refuses to copy existing brand logos or models. Your piece and your brand stay uniquely yours."]],
+footP:"AI fashion platform: one custom piece or your own fashion brand, designed with AI, seen on you with virtual try-on, produced on demand and delivered worldwide.",footPlatform:"Platform",footLegal:"Legal",legalNotice:"Legal notice",terms:"Terms of sale",privacy:"Privacy",returns:"Returns",footDemo:"Demo version: no real payment is taken.",footStatus:"Demo online - simulated orders",
 chatFab:"✦ Chat with Mela",chatSub:"AI fashion assistant - demo",chatPh:"Write your answer...",
 cartH:"Your cart",demoTag2:"Demo cart - simulated",checkout:"Checkout (demo)",cartEmpty:"Your cart is empty. Create a piece with Mela or in the AI Studio.",subtotal:"Subtotal (demo)",shipping:"Delivery (demo)",tax:"Taxes included (demo)",total:"Total (demo)",remove:"Remove",
 authDemo:"Demo account - saved only in this browser",signIn:"Sign in",signUp:"Sign up",signOut:"Sign out",account:"My account",nameLab:"Full name",passLab:"Password",accountH:"My Mela account",
@@ -379,30 +397,30 @@ concept:"Concept",demoPrice:"Demo price",
 toastAdded:"Added to your demo cart ✦",toastSaved:"Project saved in your account ✦",toastShared:"Design link copied ✦",toastWelcome:"Welcome to Mela Modeline ✦",toastBye:"Signed out. See you soon ✦",
 errCopy:"I cannot copy existing brand logos or models. Let us create something original that is truly yours.",
 errGen:"Please describe your piece first, then generate.",genLoading:"Mela is designing your piece...",
-view3dH:"3D preview (demo)",rotateHint:"Drag the slider or the piece to rotate it. Simulated 3D preview on a mannequin.",
+demoPlaying:"Playing the demo journey...",demoDone:"That is the full journey ✦ Now try it yourself: create a piece with Mela, or enter the demo in one click.",demoWelcome:"Welcome to the demo ✦ No password needed.",view3dH:"3D preview (demo)",rotateHint:"Drag the slider or the piece to rotate it. Simulated 3D preview on a mannequin.",
 techH:"Workshop tech sheet (demo)",techNote:"This sheet would be sent to the sewing workshop. Demo document.",
 orderOk:"Demo order confirmed ✦",orderNum:"Demo order number",trackH:"Delivery tracking (demo)",
 trackSteps:["Order received (demo)","Fabric reserved with supplier","Sewing in workshop","Quality check","Shipped with delivery partner","Delivered to your door"],
 human:"Talk to a human",humanMsg:"Of course. A human from Mela Modeline would take over here. In this demo, you can write to contact@melamodeline.com and we will reply.",
 myProjects:"My saved projects",myOrders:"My demo orders",myStats:"My demo activity",noProjects:"No saved project yet.",noOrders:"No demo order yet.",
 statsLabels:{designs:"Designs created",carts:"Cart adds",orders:"Demo orders",abandons:"Checkout abandons",shares:"Shares"}},
-fr:{navOffers:"Offres",navDemo:"Démo",navStudio:"Studio IA",navExamples:"Exemples",navFaq:"FAQ",eyebrow:"Plateforme mode IA",h1a:"Une pièce sur mesure ou",h1b:"votre propre marque de mode",lead:"Décrivez votre idée. Mela la dessine avec l'IA, la montre en 3D, puis Mela Modeline s'occupe des fournisseurs de tissu, des ateliers de couture et de la livraison chez vous, partout dans le monde.",ctaPiece:"Créer une pièce",ctaBrand:"Lancer ma marque",ctaDemo:"▶ Voir la démo",demoNote:"Version démo : designs, prix et commandes sont simulés. Aucun paiement réel n'est encaissé.",fc1:"Design IA en quelques secondes",fc1s:"3 concepts, puis ajustez par chat",fc2:"Aperçu 3D",fc2s:"Faites tourner votre pièce avant production",
-typeLines:["Une robe en soie pour un mariage...","Un hoodie streetwear avec mon logo...","Ma propre marque de mode, de zéro...","Un blazer coupé exactement à ma taille..."],
-marquee:["Design IA","Aperçu 3D","Pièce sur mesure","Lancement de marque","Production à la demande","Livraison mondiale","Coupe parfaite","Zéro stock gaspillé"],
-demoTag:"Démo interactive",demoH:"Découvrez comment Mela Modeline fonctionne",demoP:"Cinq étapes, de votre idée jusqu'à votre porte. Appuyez sur lecture et regardez le parcours.",playDemo:"▶ Lancer le parcours démo",
-demoSteps:[["💡","Votre idée","Dites à Mela : une pièce ou votre propre marque."],["🤖","Design IA","3 concepts de design générés pour vous."],["👗","Aperçu 3D","Faites-le tourner, vérifiez la coupe, ajustez par chat."],["🧵","Production","Tissu, atelier de couture et contrôle qualité gérés par Mela Modeline."],["🌍","Livraison","Livraison suivie jusqu'à votre porte, dans le monde entier."]],
+fr:{navOffers:"Offres",navDemo:"Démo",navStudio:"Studio IA",navExamples:"Exemples",navFaq:"FAQ",eyebrow:"Plateforme mode IA",h1a:"Une pièce sur mesure ou",h1b:"votre propre marque de mode",lead:"Décrivez votre idée. Mela la dessine avec l'IA, vous montre en train de la porter grâce à l'essayage virtuel, puis Mela Modeline s'occupe des fournisseurs de tissu, des ateliers de couture et de la livraison chez vous, partout dans le monde.",ctaPiece:"Créer une pièce",ctaBrand:"Lancer ma marque",ctaDemo:"▶ Voir la démo - sans connexion",demoNote:"Version démo ouverte à toutes : aucune connexion nécessaire pour voir la démo ou discuter avec Mela. Designs, prix et commandes sont simulés. Aucun paiement réel n'est encaissé.",demoEnter:"✦ Entrer dans la démo en un clic",demoOr:"ou utilisez votre compte démo ci-dessous",tryOn:"👗 Voyez-vous la porter (démo)",tryOnH:"Essayage virtuel (démo)",tryOnP:"Voyez-vous porter votre pièce avant sa confection. Cette démo montre la pièce sur un avatar à votre taille - une simulation, pas encore un rendu fidèle de votre photo.",fc1:"Design IA en quelques secondes",fc1s:"3 concepts, puis ajustez par chat",fc2:"Essayage virtuel",fc2s:"Voyez-vous la porter avant sa confection",
+typeLines:["Voyez-vous la porter avant sa confection...","Une robe en soie pour un mariage...","Un hoodie streetwear avec mon logo...","Ma propre marque de mode, de zéro...","Un blazer coupé exactement à ma taille..."],
+marquee:["Design IA","Essayage Virtuel","Voyez-Vous La Porter","Aperçu 3D","Pièce sur mesure","Lancement de marque","Production à la demande","Livraison mondiale","Coupe parfaite","Zéro stock gaspillé"],
+demoTag:"Démo interactive",demoH:"Découvrez comment Mela Modeline fonctionne",demoP:"Six étapes, de votre idée jusqu'à votre porte - avec l'essayage virtuel, pour vous voir porter votre pièce avant sa confection. Aucune connexion nécessaire, appuyez sur lecture.",playDemo:"▶ Lancer le parcours démo",
+demoSteps:[["💡","Votre idée","Dites à Mela : une pièce ou votre propre marque."],["🤖","Design IA","3 concepts de design générés pour vous."],["👗","Aperçu 3D","Faites-le tourner, vérifiez la coupe, ajustez par chat."],["🪞","Essayage virtuel","Voyez-vous la porter sur un avatar à votre taille, avant production."],["🧵","Production","Tissu, atelier de couture et contrôle qualité gérés par Mela Modeline."],["🌍","Livraison","Livraison suivie jusqu'à votre porte, dans le monde entier."]],
 offersTag:"Deux offres",offersH:"Choisissez votre parcours",offersP:"Une pièce unique faite pour vous, ou une marque de mode complète lancée avec l'IA.",demoPriceTag:"Prix démo - simulé",
-offer1H:"Une pièce sur mesure",offer1P:"Un vêtement dessiné avec l'IA, coupé à vos mesures, produit à la demande et livré chez vous.",offer1List:["Design IA avec 3 concepts","Aide pour la taille, même si vous ne la connaissez pas","Aperçu 3D avant production","Tissu et atelier gérés pour vous"],offer1Delay:"Délai démo : 10 à 15 jours (simulé).",
+offer1H:"Une pièce sur mesure",offer1P:"Un vêtement dessiné avec l'IA, coupé à vos mesures, produit à la demande et livré chez vous.",offer1List:["Design IA avec 3 concepts","Aide pour la taille, même si vous ne la connaissez pas","Essayage virtuel : voyez-vous la porter avant sa confection","Aperçu 3D avant production","Tissu et atelier gérés pour vous"],offer1Delay:"Délai démo : 10 à 15 jours (simulé).",
 offer2H:"Votre propre marque de mode",offer2P:"Nom, logo, identité visuelle et première collection, dessinés avec l'IA et produits à la demande. Sans stock, sans gaspillage.",offer2List:["Concepts de nom et de logo","Identité visuelle et palette de couleurs","Première collection dessinée avec l'IA","Production et livraison gérées de bout en bout"],offer2Delay:"Délai démo : plan de lancement en 3 à 5 semaines (simulé).",
 feat1H:"Assistante IA Mela",feat1P:"Une question à la fois, dans votre langue. Mela comprend votre style, votre taille et votre budget.",feat2H:"Nous gérons la production",feat2P:"Fournisseurs de tissu, ateliers de couture, contrôle qualité et entreprises de livraison : Mela Modeline s'occupe de tout jusqu'au client final.",feat3H:"Partout, à la demande",feat3P:"Pour particuliers, créateurs et marques indépendantes dans le monde entier. Produit seulement à la commande, rien n'est gaspillé.",
-studioTag:"Studio IA - démo",studioH:"Générez votre design",studioP:"Décrivez votre pièce. Le studio démo dessine instantanément 3 concepts que vous pouvez faire tourner en 3D, partager, sauvegarder et ajouter au panier démo.",
+studioTag:"Studio IA - démo",studioH:"Générez votre design",studioP:"Décrivez votre pièce. Le studio démo dessine instantanément 3 concepts que vous pouvez vous voir porter en essayage virtuel, faire tourner en 3D, partager, sauvegarder et ajouter au panier démo.",
 promptLab:"Décrivez votre pièce",promptPh:"ex. Robe midi en soie rose avec manches bouffantes pour un mariage",typeLab:"Type de vêtement",fabricLab:"Tissu",colorLab:"Couleur",sizeLab:"Taille",styleLab:"Style",qtyLab:"Quantité",generate:"✦ Générer 3 designs (démo)",
 addCart:"Ajouter au panier (démo)",viewBuy:"Voir et acheter (démo)",share:"Partager le design",view3d:"Aperçu 3D",techSheet:"Fiche technique atelier",saveProject:"Sauvegarder le projet",
 exTag:"Exemples",exH:"Créations exemples",exP:"Ce sont des exemples démo créés avec le studio, montrés pour illustrer le service. Les prix sont simulés.",exampleTag:"Exemple - démo",
 founderRole:"Fondatrice de Mela Modeline",founderTag:"La fondatrice",founderH:"La mode, réinventée avec l'IA",founderP:"J'ai créé Mela Modeline pour que chacune, partout, puisse porter une pièce faite uniquement pour elle, ou lancer sa propre marque de mode sans stock, sans usine, et sans deviner sa taille. Vous apportez l'idée. Mela la dessine. Nous nous occupons du tissu, de la couture et de la livraison jusqu'à votre porte.",talkAssistant:"Parler à Mela, l'assistante IA",
 faqH:"Vos questions, nos réponses",
-faq:[["Est-ce une vraie boutique ?","Ceci est la version démo de Mela Modeline. Designs, prix, délais et commandes sont simulés et aucun paiement réel n'est encaissé. Le service complet est en préparation."],["Comment fonctionne l'assistante IA ?","Mela pose une question à la fois : pièce ou marque, puis type, occasion, style, taille, tissu, couleur, mesures, budget et date. Elle propose ensuite 3 designs que vous pouvez modifier avec une simple phrase."],["Je ne connais pas ma taille. Que faire ?","Dites à Mela la marque et la taille des vêtements que vous portez déjà, et elle estime votre taille. Vous pouvez aussi donner vos mesures pour une coupe parfaite."],["Qui fabrique et livre ma pièce ?","Mela Modeline s'occupe des fournisseurs de tissu, des ateliers de couture, du contrôle qualité et des entreprises de livraison, et gère tout jusqu'à vous, le client final."],["Mela peut-elle copier le design ou le logo d'une grande marque ?","Non. Mela crée uniquement des designs originaux et refuse de copier les logos ou modèles de marques existantes. Votre pièce et votre marque restent uniquement les vôtres."]],
-footP:"Plateforme mode IA : une pièce sur mesure ou votre propre marque de mode, dessinée avec l'IA, vue en 3D, produite à la demande et livrée dans le monde entier.",footPlatform:"Plateforme",footLegal:"Légal",legalNotice:"Mentions légales",terms:"CGV",privacy:"Confidentialité",returns:"Retours",footDemo:"Version démo : aucun paiement réel n'est encaissé.",footStatus:"Démo en ligne - commandes simulées",
+faq:[["Est-ce une vraie boutique ?","Ceci est la version démo de Mela Modeline. Designs, prix, délais et commandes sont simulés et aucun paiement réel n'est encaissé. Le service complet est en préparation."],["Comment fonctionne l'assistante IA ?","Mela pose une question à la fois : pièce ou marque, puis type, occasion, style, taille, tissu, couleur, mesures, budget et date. Elle propose ensuite 3 designs que vous pouvez modifier avec une simple phrase."],["Je ne connais pas ma taille. Que faire ?","Dites à Mela la marque et la taille des vêtements que vous portez déjà, et elle estime votre taille. Vous pouvez aussi donner vos mesures pour une coupe parfaite."],["Qui fabrique et livre ma pièce ?","Mela Modeline s'occupe des fournisseurs de tissu, des ateliers de couture, du contrôle qualité et des entreprises de livraison, et gère tout jusqu'à vous, le client final."],["Puis-je me voir porter ma pièce avant sa confection ?","Oui. Avec l'essayage virtuel, Mela montre votre pièce sur un avatar à votre taille pour vérifier le style et la coupe avant production. Dans cette démo, c'est une simulation ; la version complète utilisera votre photo et vos mesures pour un aperçu plus fidèle."],["Mela peut-elle copier le design ou le logo d'une grande marque ?","Non. Mela crée uniquement des designs originaux et refuse de copier les logos ou modèles de marques existantes. Votre pièce et votre marque restent uniquement les vôtres."]],
+footP:"Plateforme mode IA : une pièce sur mesure ou votre propre marque de mode, dessinée avec l'IA, vue sur vous en essayage virtuel, produite à la demande et livrée dans le monde entier.",footPlatform:"Plateforme",footLegal:"Légal",legalNotice:"Mentions légales",terms:"CGV",privacy:"Confidentialité",returns:"Retours",footDemo:"Version démo : aucun paiement réel n'est encaissé.",footStatus:"Démo en ligne - commandes simulées",
 chatFab:"✦ Discuter avec Mela",chatSub:"Assistante mode IA - démo",chatPh:"Écrivez votre réponse...",
 cartH:"Votre panier",demoTag2:"Panier démo - simulé",checkout:"Passer la commande (démo)",cartEmpty:"Votre panier est vide. Créez une pièce avec Mela ou dans le Studio IA.",subtotal:"Sous-total (démo)",shipping:"Livraison (démo)",tax:"Taxes incluses (démo)",total:"Total (démo)",remove:"Retirer",
 authDemo:"Compte démo - sauvegardé uniquement dans ce navigateur",signIn:"Connexion",signUp:"Inscription",signOut:"Déconnexion",account:"Mon compte",nameLab:"Nom complet",passLab:"Mot de passe",accountH:"Mon compte Mela",
@@ -415,7 +433,7 @@ concept:"Concept",demoPrice:"Prix démo",
 toastAdded:"Ajouté à votre panier démo ✦",toastSaved:"Projet sauvegardé dans votre compte ✦",toastShared:"Lien du design copié ✦",toastWelcome:"Bienvenue sur Mela Modeline ✦",toastBye:"Déconnectée. À très vite ✦",
 errCopy:"Je ne peux pas copier les logos ou modèles de marques existantes. Créons quelque chose d'original, vraiment à vous.",
 errGen:"Décrivez d'abord votre pièce, puis générez.",genLoading:"Mela dessine votre pièce...",
-view3dH:"Aperçu 3D (démo)",rotateHint:"Faites glisser le curseur ou la pièce pour la faire tourner. Aperçu 3D simulé sur mannequin.",
+demoPlaying:"Lecture du parcours démo...",demoDone:"Voilà le parcours complet ✦ À vous d'essayer : créez une pièce avec Mela, ou entrez dans la démo en un clic.",demoWelcome:"Bienvenue dans la démo ✦ Aucun mot de passe nécessaire.",view3dH:"Aperçu 3D (démo)",rotateHint:"Faites glisser le curseur ou la pièce pour la faire tourner. Aperçu 3D simulé sur mannequin.",
 techH:"Fiche technique atelier (démo)",techNote:"Cette fiche serait envoyée à l'atelier de couture. Document démo.",
 orderOk:"Commande démo confirmée ✦",orderNum:"Numéro de commande démo",trackH:"Suivi de livraison (démo)",
 trackSteps:["Commande reçue (démo)","Tissu réservé chez le fournisseur","Couture en atelier","Contrôle qualité","Expédié avec le partenaire livraison","Livré à votre porte"],
@@ -467,7 +485,7 @@ const EXAMPLES=[{type:"Dress",fabric:"Silk",color:"Pink",size:"M",variant:1,slee
 function exName(e,i){const names={en:["Silk evening dress","Streetwear hoodie","Tailored blazer"],fr:["Robe de soirée en soie","Hoodie streetwear","Blazer sur mesure"]};return names[lang][i]}
 function renderExamples(){
  $("exampleGrid").innerHTML=EXAMPLES.map((e,i)=>{const d={...e,type:t().types[["Dress","Hoodie","Blazer"].indexOf(e.type)],fabric:t().fabrics[["Silk","Cotton","Wool"].indexOf(e.fabric)]||e.fabric,color:t().colors[["Pink","Black","Navy"].indexOf(e.color)]||e.color,name:exName(e,i)};d.price=priceFor({...d,type:e.type,fabric:e.fabric});
- return `<article class="card example reveal in"><div class="art" style="background:linear-gradient(150deg,#ffeef6,#fff)">${garmentSVG(d)}</div><div class="body"><span class="tag">${t().exampleTag}</span><h3>${esc(d.name)}</h3><p>${esc(d.fabric)} · ${esc(d.color)} · ${esc(d.size)}</p><p><b>${t().demoPrice}: ${money(d.price)}</b></p><button class="btn btn-p btn-s" onclick="exampleBuy(${i})">${t().viewBuy}</button> <button class="btn btn-o btn-s" onclick="example3d(${i})">${t().view3d}</button></div></article>`}).join("");
+ return `<article class="card example reveal in"><div class="art" style="background:linear-gradient(150deg,#ffeef6,#fff)">${garmentSVG(d)}</div><div class="body"><span class="tag">${t().exampleTag}</span><h3>${esc(d.name)}</h3><p>${esc(d.fabric)} · ${esc(d.color)} · ${esc(d.size)}</p><p><b>${t().demoPrice}: ${money(d.price)}</b></p><button class="btn btn-p btn-s" onclick="exampleBuy(${i})">${t().viewBuy}</button> <button class="btn btn-o btn-s" onclick="example3d(${i})">${t().view3d}</button> <button class="btn btn-p btn-s" onclick="openTryOn(exampleDesign(${i}))">${t().tryOn}</button></div></article>`}).join("");
 }
 function exampleDesign(i){const e=EXAMPLES[i];const d={...e,id:"ex"+i,name:exName(e,i)};d.price=priceFor(d);return d}
 function exampleBuy(i){addToCart(exampleDesign(i));openDrawer()}
@@ -485,10 +503,19 @@ function startTyping(){clearInterval(typeTimer);const el=$("typeTxt");
 /* reveal + demo play */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll(".reveal").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add("in")}),900);
 let demoTimer=null;
-$("playDemo").onclick=()=>{let i=0;clearInterval(demoTimer);document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));
- const tick=()=>{document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));if(i<5){$("dstep"+i).classList.add("active");i++}else clearInterval(demoTimer)};
- tick();demoTimer=setInterval(tick,1300);};
+function playDemoJourney(){let i=0;clearInterval(demoTimer);
+ const steps=document.querySelectorAll("#demoSteps .step");
+ $("demoStatus").textContent=t().demoPlaying;
+ const tick=()=>{steps.forEach(s=>s.classList.remove("active"));
+  if(i<steps.length){steps[i].classList.add("active");
+   if(innerWidth<700)steps[i].scrollIntoView({behavior:"smooth",block:"center"});
+   i++}
+  else{clearInterval(demoTimer);$("demoStatus").textContent=t().demoDone}};
+ tick();demoTimer=setInterval(tick,1400)}
+function openDemo(){$("demo").scrollIntoView({behavior:"smooth",block:"start"});
+ setTimeout(playDemoJourney,450)}
 /* auth (demo, local) */
 let authMode="in";
 const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return"h"+h};
@@ -510,6 +537,9 @@ $("authForm").onsubmit=e=>{e.preventDefault();const email=$("authEmail").value.t
   store.set("mm_session",{email,name:u.name});}
  closeAll();renderAuth();toast(t().toastWelcome);};
 function signOut(){store.set("mm_session",null);closeAll();renderAuth();toast(t().toastBye)}
+function demoLogin(){const name=lang==="fr"?"Invitée démo":"Demo guest";
+ store.set("mm_session",{email:"demo@melamodeline.com",name});
+ closeAll();renderAuth();toast(t().demoWelcome);startAssistant()}
 function openAccount(){const u=session();if(!u)return openAuth("in");
  const projects=store.get("mm_projects",[]),orders=store.get("mm_orders",[]),stats=store.get("mm_stats",{designs:0,carts:0,orders:0,abandons:0,shares:0});
  $("accountBody").innerHTML=`<p><b>${esc(u.name)}</b><br><span style="color:var(--muted)">${esc(u.email)}</span></p>
@@ -588,6 +618,15 @@ function open3D(d){if(!d)return;$("viewTitle").textContent=t().view3dH+" - "+d.n
  let drag=null;m.onpointerdown=e=>drag=e.clientX;m.onpointermove=e=>{if(drag!==null){set(Math.max(-70,Math.min(70,+r.value+(e.clientX-drag)/3)));drag=e.clientX}};
  addEventListener("pointerup",()=>drag=null,{once:true});
  $("spinBtn").onclick=()=>{let v=0;const iv=setInterval(()=>{v+=6;set(Math.sin(v*Math.PI/180)*70);if(v>=360){clearInterval(iv);set(0)}},24)};}
+function openTryOn(d){if(!d)return;$("viewTitle").textContent=t().tryOnH+" - "+d.name;
+ const person=`<svg class="person" viewBox="0 0 250 370" aria-hidden="true"><circle cx="125" cy="42" r="27" fill="#f2c9a8"/><path d="M98 40 Q125 4 152 40 Q156 78 146 92 L104 92 Q94 78 98 40Z" fill="#5b3a29"/><path d="M104 88 L146 88 L154 190 L138 190 L134 340 L116 340 L112 190 L96 190Z" fill="#e9d8e2"/><ellipse cx="125" cy="356" rx="58" ry="8" fill="rgba(143,0,71,.16)"/></svg>`;
+ $("viewBody").innerHTML=`<div class="tryon-stage">${person}<div class="worn">${garmentSVG(d,true)}</div></div>
+ <p style="color:var(--muted);text-align:center;line-height:1.65">${t().tryOnP}</p>
+ <p style="text-align:center"><span class="tag">${esc(d.fabric||"")} · ${esc(d.color||"")} · ${esc(d.size||"M")}</span></p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+ <button class="btn btn-p btn-s" onclick='addToCart(${JSON.stringify(d).replace(/'/g,"&#39;")});closeAll();openDrawer()'>${t().addCart} - ${money(d.price)}</button>
+ <button class="btn btn-o btn-s" onclick='open3D(${JSON.stringify(d).replace(/'/g,"&#39;")})'>${t().view3d}</button></div>`;
+ showModal("viewModal")}
 function openTech(d){if(!d)return;$("viewTitle").textContent=t().techH;
  const rows=lang==="fr"?[["Modèle",d.name],["Type",d.type],["Tissu",d.fabric],["Couleur",d.color],["Taille",d.size||"M"],["Style",d.style||"-"],["Quantité",d.qty||1],["Manches",d.sleeve||"normal"],["Mesures",d.measurements||"Standard "+(d.size||"M")],["Prix démo",money(d.price)]]
  :[["Model",d.name],["Type",d.type],["Fabric",d.fabric],["Colour",d.color],["Size",d.size||"M"],["Style",d.style||"-"],["Quantity",d.qty||1],["Sleeves",d.sleeve||"normal"],["Measurements",d.measurements||"Standard "+(d.size||"M")],["Demo price",money(d.price)]];
@@ -617,7 +656,7 @@ brandSteps:[
 sizeUnknown:"No problem. Tell me a brand you wear and its size, for example: H&M 38, Zara M, or your usual jeans size.",
 sizeEst:s=>"Thank you. Based on that, I estimate your size as "+s+". We will confirm with measurements before production.",
 designing:"I am designing 3 concepts for you... ✦",
-done:d=>"Here are your 3 concepts. Tap one to select it, then ask me to modify it with a simple sentence, for example: longer sleeves, darker, add a belt.",
+done:d=>"Here are your 3 concepts. Tap one to select it, see yourself wearing it with virtual try-on, then ask me to modify it with a simple sentence, for example: longer sleeves, darker, add a belt.",
 brandDone:d=>"Here is your brand starter kit: name, identity and first collection concepts. Tap a concept, or ask me to modify it, for example: darker, more gold.",
 summary:s=>"Your project: "+s,
 actions:"What next?",modOk:"Done ✦ Here is the updated design. Anything else? Longer or shorter sleeves, darker, lighter, add a belt...",
@@ -646,7 +685,7 @@ brandSteps:[
 sizeUnknown:"Pas de problème. Dites-moi une marque que vous portez et sa taille, par exemple : H&M 38, Zara M, ou votre taille de jean habituelle.",
 sizeEst:s=>"Merci. D'après cela, j'estime votre taille à "+s+". Nous confirmerons avec les mesures avant production.",
 designing:"Je dessine 3 concepts pour vous... ✦",
-done:d=>"Voici vos 3 concepts. Touchez-en un pour le sélectionner, puis demandez-moi de le modifier avec une simple phrase, par exemple : manches plus longues, plus foncé, ajouter une ceinture.",
+done:d=>"Voici vos 3 concepts. Touchez-en un pour le sélectionner, voyez-vous le porter en essayage virtuel, puis demandez-moi de le modifier avec une simple phrase, par exemple : manches plus longues, plus foncé, ajouter une ceinture.",
 brandDone:d=>"Voici votre kit de démarrage de marque : nom, identité et concepts de première collection. Touchez un concept, ou demandez une modification, par exemple : plus foncé, plus de doré.",
 summary:s=>"Votre projet : "+s,
 actions:"Et ensuite ?",modOk:"C'est fait ✦ Voici le design mis à jour. Autre chose ? Manches plus longues ou plus courtes, plus foncé, plus clair, ajouter une ceinture...",
@@ -709,7 +748,7 @@ function finishDesigns(){chat.done=true;saveChat();const d=chat.data;
   chatActions();saveProject(chat.designs[0]);},1300)}
 function chatActions(){botMsg(esc(A[lang].actions),[]);
  const q=document.createElement("div");q.className="quick";
- [[t().view3d,()=>open3D(selectedDesign)],[t().addCart,()=>{addToCart(selectedDesign);openDrawer()}],[A[lang].orderDemo,()=>{addToCart(selectedDesign);openCheckout()}],[t().share,shareSelected],[t().techSheet,()=>openTech(selectedDesign)],[A[lang].trackDemo,trackDemo],[A[lang].humanBtn,()=>botSay(t().humanMsg)],[A[lang].restart,resetChat]]
+ [[t().tryOn,()=>openTryOn(selectedDesign)],[t().view3d,()=>open3D(selectedDesign)],[t().addCart,()=>{addToCart(selectedDesign);openDrawer()}],[A[lang].orderDemo,()=>{addToCart(selectedDesign);openCheckout()}],[t().share,shareSelected],[t().techSheet,()=>openTech(selectedDesign)],[A[lang].trackDemo,trackDemo],[A[lang].humanBtn,()=>botSay(t().humanMsg)],[A[lang].restart,resetChat]]
  .forEach(([label,fn])=>{const b=document.createElement("button");b.textContent=label;b.onclick=fn;q.appendChild(b)});
  $("msgs").appendChild(q);scrollMsgs()}
 function chatSelect(i){selectedDesign=chat.designs[i];toast(selectedDesign.name+" ✦");
@@ -726,6 +765,7 @@ function modify(txt){const s=txt.toLowerCase();let changed=false;const d=selecte
  if(/pink|rose/.test(s)){d.color=t().colors[0];changed=true}
  if(/gold|doré|dore/.test(s)){d.color=t().colors[6];changed=true}
  if(/black|noir/.test(s)){d.color=t().colors[2];changed=true}
+ if(/try on|try-on|wearing|wear it|essayage|porter|sur moi/.test(s)){openTryOn(d);return}
  if(/human|humain/.test(s)){botSay(t().humanMsg);return}
  if(/track|suivi|livraison/.test(s)){trackDemo();return}
  if(changed){chat.designs=chat.designs.map(x=>x.id===d.id?d:x);selectedDesign=d;
