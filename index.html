@@ -163,6 +163,48 @@ table.tech{width:100%;border-collapse:collapse}table.tech td{border-bottom:1px s
 .tryon-stage .worn{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:205px}
 .tryon-stage .worn svg{width:100%;height:auto;filter:drop-shadow(0 18px 20px rgba(143,0,71,.28))}
 .demo-status{font-weight:800;color:var(--deep);min-height:24px;margin-top:14px}
+/* full-screen demo view */
+#demoView{position:fixed;inset:0;z-index:200;display:none;overflow-y:auto;padding:14px;background:radial-gradient(60% 50% at 15% 8%,rgba(255,77,166,.35),transparent 60%),radial-gradient(55% 45% at 88% 18%,rgba(230,0,115,.28),transparent 60%),linear-gradient(180deg,#fff5fa,#ffe9f4)}
+#demoView.open{display:block}
+.dv-card{max-width:780px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px 22px 26px;box-shadow:0 34px 80px rgba(92,0,48,.28)}
+.dv-top{display:flex;align-items:center;gap:12px}
+.dv-top img{width:44px;height:44px;border-radius:14px;object-fit:cover}
+.dv-top b{font-family:Manrope,sans-serif;font-size:19px;display:block;line-height:1.15}
+.dv-top small{color:var(--muted);font-weight:700}
+.dv-top .tag{margin-left:auto}
+.dv-x{position:static;flex:0 0 auto}
+.dv-progress{height:9px;border-radius:99px;background:#ffe3f0;margin:16px 0 6px;overflow:hidden}
+.dv-progress i{display:block;height:100%;width:16.6%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--pink2));transition:width .5s ease}
+.dv-stage{min-height:350px;display:flex;align-items:center;justify-content:center;padding:16px 6px 6px}
+.dv-anim{animation:dvIn .45s ease both;width:100%;display:flex;flex-direction:column;align-items:center}
+@keyframes dvIn{from{transform:translateY(16px) scale(.985)}to{transform:none}}
+.dv-stage svg{max-height:330px}
+.dv-chat{width:min(440px,100%)}
+.dv-chat .msg{font-size:16px}
+.dv-chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}
+.dv-chips span{border:1.5px solid var(--pink);color:var(--deep);background:#ffeef6;border-radius:999px;padding:9px 15px;font-weight:800}
+.dv-designs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.dv-designs .design{cursor:default}
+.dv-designs .design svg{height:190px;width:100%}
+.dv-3d{perspective:900px;text-align:center}
+.dv-spin{width:240px;height:300px;margin:auto;transform-style:preserve-3d;animation:dvSpin 5s ease-in-out infinite}
+.dv-spin svg{width:100%;height:100%;filter:drop-shadow(0 24px 24px rgba(143,0,71,.25))}
+@keyframes dvSpin{0%,100%{transform:rotateY(-52deg)}50%{transform:rotateY(52deg)}}
+.dv-tech{width:min(480px,100%)}
+.dv-tech .garment-mini{text-align:center}
+.dv-tech .garment-mini svg{height:150px}
+.dv-track{width:min(440px,100%)}
+#dvTitle{font-family:Manrope,sans-serif;font-size:clamp(25px,5vw,34px);margin:8px 0 6px;text-align:center}
+#dvText{color:var(--muted);font-size:17px;line-height:1.6;text-align:center;margin:0 auto;max-width:560px}
+.dv-dots{display:flex;gap:8px;justify-content:center;margin:18px 0 4px}
+.dv-dots button{width:12px;height:12px;border-radius:50%;border:0;background:#f3b8d2;padding:0}
+.dv-dots button.on{background:var(--pink);box-shadow:0 0 0 5px #ffe3f0}
+.dv-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.dv-nav .btn{min-width:118px}
+.dv-nav .btn:disabled{opacity:.4;cursor:default}
+.dv-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;padding-top:20px;border-top:2px dashed var(--line)}
+.dv-cta .btn{flex:1 1 220px;padding:17px 20px;font-size:16px}
+@media(max-width:560px){#demoView{padding:8px}.dv-card{padding:16px 14px 20px;border-radius:22px}.dv-stage{min-height:320px}.dv-designs{gap:7px}.dv-designs .design{padding:8px}.dv-designs .design svg{height:130px}.dv-nav .btn{min-width:0;flex:1;padding:14px 8px}}
 @media(max-width:560px){.steps{grid-template-columns:1fr}.brand span{display:none}.hero{padding-top:36px}section{padding:52px 0}.studio{padding:22px}
 .nav{height:auto;min-height:64px;flex-wrap:wrap;gap:8px;padding:10px 0}
 .nav .brand img{width:38px;height:38px}
@@ -356,6 +398,25 @@ select.sel{padding:7px 5px;font-size:13px}
 <h3 class="serif" style="font-size:27px;margin-top:0" id="viewTitle"></h3><div id="viewBody"></div>
 </div></div>
 
+<div id="demoView" role="dialog" aria-modal="true" aria-label="Mela Modeline demo">
+<div class="dv-card">
+<div class="dv-top"><img src="logo.jpg" alt="Mela Modeline logo"><div><b>Mela Modeline</b><small id="dvSub"></small></div><span class="tag" id="dvCount"></span><button class="x dv-x" onclick="closeDemo()" aria-label="Close demo">✕</button></div>
+<div class="dv-progress"><i id="dvBar"></i></div>
+<div class="dv-stage" id="dvStage"></div>
+<h3 id="dvTitle"></h3><p id="dvText"></p>
+<div class="dv-dots" id="dvDots"></div>
+<div class="dv-nav">
+<button class="btn btn-o" id="dvBackBtn" onclick="demoGo(-1)"></button>
+<button class="btn btn-o" id="dvPlayBtn" onclick="demoToggle()"></button>
+<button class="btn btn-p" id="dvNextBtn" onclick="demoGo(1)"></button>
+</div>
+<div class="dv-cta" id="dvCta" hidden>
+<button class="btn btn-p" id="dvCtaPiece" onclick="demoCTA('piece')"></button>
+<button class="btn btn-o" id="dvCtaBrand" onclick="demoCTA('brand')"></button>
+</div>
+</div>
+</div>
+
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
@@ -397,7 +458,7 @@ concept:"Concept",demoPrice:"Demo price",
 toastAdded:"Added to your demo cart ✦",toastSaved:"Project saved in your account ✦",toastShared:"Design link copied ✦",toastWelcome:"Welcome to Mela Modeline ✦",toastBye:"Signed out. See you soon ✦",
 errCopy:"I cannot copy existing brand logos or models. Let us create something original that is truly yours.",
 errGen:"Please describe your piece first, then generate.",genLoading:"Mela is designing your piece...",
-demoPlaying:"Playing the demo journey...",demoDone:"That is the full journey ✦ Now try it yourself: create a piece with Mela, or enter the demo in one click.",demoWelcome:"Welcome to the demo ✦ No password needed.",view3dH:"3D preview (demo)",rotateHint:"Drag the slider or the piece to rotate it. Simulated 3D preview on a mannequin.",
+demoPlaying:"Playing the demo journey...",dvSub:"Interactive demo - no sign in needed",dvStep:"Step {x} of 6",dvBack:"← Back",dvNext:"Next →",dvPause:"❚❚ Pause",dvPlay:"▶ Play",dvFinish:"Finish ✓",demoDone:"That is the full journey ✦ Now try it yourself: create a piece with Mela, or enter the demo in one click.",demoWelcome:"Welcome to the demo ✦ No password needed.",view3dH:"3D preview (demo)",rotateHint:"Drag the slider or the piece to rotate it. Simulated 3D preview on a mannequin.",
 techH:"Workshop tech sheet (demo)",techNote:"This sheet would be sent to the sewing workshop. Demo document.",
 orderOk:"Demo order confirmed ✦",orderNum:"Demo order number",trackH:"Delivery tracking (demo)",
 trackSteps:["Order received (demo)","Fabric reserved with supplier","Sewing in workshop","Quality check","Shipped with delivery partner","Delivered to your door"],
@@ -433,7 +494,7 @@ concept:"Concept",demoPrice:"Prix démo",
 toastAdded:"Ajouté à votre panier démo ✦",toastSaved:"Projet sauvegardé dans votre compte ✦",toastShared:"Lien du design copié ✦",toastWelcome:"Bienvenue sur Mela Modeline ✦",toastBye:"Déconnectée. À très vite ✦",
 errCopy:"Je ne peux pas copier les logos ou modèles de marques existantes. Créons quelque chose d'original, vraiment à vous.",
 errGen:"Décrivez d'abord votre pièce, puis générez.",genLoading:"Mela dessine votre pièce...",
-demoPlaying:"Lecture du parcours démo...",demoDone:"Voilà le parcours complet ✦ À vous d'essayer : créez une pièce avec Mela, ou entrez dans la démo en un clic.",demoWelcome:"Bienvenue dans la démo ✦ Aucun mot de passe nécessaire.",view3dH:"Aperçu 3D (démo)",rotateHint:"Faites glisser le curseur ou la pièce pour la faire tourner. Aperçu 3D simulé sur mannequin.",
+demoPlaying:"Lecture du parcours démo...",dvSub:"Démo interactive - sans connexion",dvStep:"Étape {x} sur 6",dvBack:"← Retour",dvNext:"Suivant →",dvPause:"❚❚ Pause",dvPlay:"▶ Lecture",dvFinish:"Terminer ✓",demoDone:"Voilà le parcours complet ✦ À vous d'essayer : créez une pièce avec Mela, ou entrez dans la démo en un clic.",demoWelcome:"Bienvenue dans la démo ✦ Aucun mot de passe nécessaire.",view3dH:"Aperçu 3D (démo)",rotateHint:"Faites glisser le curseur ou la pièce pour la faire tourner. Aperçu 3D simulé sur mannequin.",
 techH:"Fiche technique atelier (démo)",techNote:"Cette fiche serait envoyée à l'atelier de couture. Document démo.",
 orderOk:"Commande démo confirmée ✦",orderNum:"Numéro de commande démo",trackH:"Suivi de livraison (démo)",
 trackSteps:["Commande reçue (démo)","Tissu réservé chez le fournisseur","Couture en atelier","Contrôle qualité","Expédié avec le partenaire livraison","Livré à votre porte"],
@@ -504,18 +565,63 @@ function startTyping(){clearInterval(typeTimer);const el=$("typeTxt");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 setTimeout(()=>document.querySelectorAll(".reveal").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add("in")}),900);
-let demoTimer=null;
-function playDemoJourney(){let i=0;clearInterval(demoTimer);
- const steps=document.querySelectorAll("#demoSteps .step");
+/* full-screen demo view */
+let demoTimer=null,demoIdx=0,demoPlaying=false;
+const DV_DESIGN={type:"Dress",fabric:"Silk",color:"Pink",size:"M",variant:1,sleeve:"normal",belt:true,name:"Mela dress - Concept 1"};
+function demoVisual(i){
+ const d={...DV_DESIGN};d.price=priceFor(d);
+ if(i===0)return `<div class="dv-chat"><div class="msg bot">${esc(A[lang].hello)}</div><div class="msg bot">${esc(A[lang].first)}</div><div class="dv-chips"><span>${esc(t().ctaPiece)}</span><span>${esc(t().ctaBrand)}</span></div></div>`;
+ if(i===1){const cols=lang==="fr"?["Rose","Fuchsia","Lavande"]:["Pink","Fuchsia","Lavender"];
+  return `<div class="dv-designs">${cols.map((c,v)=>{const x={...d,color:c,variant:v,name:t().concept+" "+(v+1)};x.price=priceFor(x);
+   return `<div class="design">${garmentSVG(x)}<h4>${esc(x.name)}</h4><p><b>${t().demoPrice}: ${money(x.price)}</b></p></div>`}).join("")}</div>`}
+ if(i===2)return `<div class="dv-3d"><div class="dv-spin">${garmentSVG(d,true)}</div><p style="color:var(--muted);font-weight:700">${esc(t().rotateHint)}</p></div>`;
+ if(i===3){const person=`<svg class="person" viewBox="0 0 250 370" aria-hidden="true"><circle cx="125" cy="42" r="27" fill="#f2c9a8"/><path d="M98 40 Q125 4 152 40 Q156 78 146 92 L104 92 Q94 78 98 40Z" fill="#5b3a29"/><path d="M104 88 L146 88 L154 190 L138 190 L134 340 L116 340 L112 190 L96 190Z" fill="#e9d8e2"/><ellipse cx="125" cy="356" rx="58" ry="8" fill="rgba(143,0,71,.16)"/></svg>`;
+  return `<div class="tryon-stage">${person}<div class="worn">${garmentSVG(d,true)}</div></div><p style="text-align:center"><span class="tag">${esc(t().tryOnH)}</span></p>`}
+ if(i===4){const rows=lang==="fr"?[["Modèle",d.name],["Tissu","Soie"],["Couleur","Rose"],["Taille","M"],["Quantité","1"],["Prix démo",money(d.price)]]
+   :[["Model",d.name],["Fabric","Silk"],["Colour","Pink"],["Size","M"],["Quantity","1"],["Demo price",money(d.price)]];
+  return `<div class="dv-tech"><div class="garment-mini">${garmentSVG(d)}</div><table class="tech">${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table><p style="color:var(--muted);text-align:center">${esc(t().techNote)}</p></div>`}
+ return `<div class="dv-track"><p style="text-align:center"><span class="tag">${esc(t().orderNum)}: MM-DEMO-123456</span></p><ul class="timeline">${t().trackSteps.map((x,k)=>`<li class="${k<5?"done":""}">${esc(x)}</li>`).join("")}</ul></div>`;
+}
+function renderDemoStep(){
+ const steps=t().demoSteps,last=steps.length-1;
+ demoIdx=Math.max(0,Math.min(last,demoIdx));
+ $("dvSub").textContent=t().dvSub;
+ $("dvCount").textContent=t().dvStep.replace("{x}",demoIdx+1);
+ $("dvBar").style.width=((demoIdx+1)/steps.length*100)+"%";
+ $("dvStage").innerHTML=`<div class="dv-anim">${demoVisual(demoIdx)}</div>`;
+ $("dvTitle").textContent=steps[demoIdx][0]+" "+steps[demoIdx][1];
+ $("dvText").textContent=steps[demoIdx][2];
+ $("dvDots").innerHTML=steps.map((_,k)=>`<button class="${k===demoIdx?"on":""}" onclick="demoJump(${k})" aria-label="${esc(t().dvStep.replace("{x}",k+1))}"></button>`).join("");
+ $("dvBackBtn").textContent=t().dvBack;$("dvBackBtn").disabled=demoIdx===0;
+ $("dvPlayBtn").textContent=demoPlaying?t().dvPause:t().dvPlay;
+ $("dvNextBtn").textContent=demoIdx===last?t().dvFinish:t().dvNext;
+ $("dvCta").hidden=demoIdx!==last;
+ $("dvCtaPiece").textContent=t().ctaPiece;$("dvCtaBrand").textContent=t().ctaBrand;
+ const st=document.querySelectorAll("#demoSteps .step");
+ st.forEach((el,k)=>el.classList.toggle("active",k===demoIdx));
+}
+function demoAuto(){clearInterval(demoTimer);demoTimer=null;
+ if(!demoPlaying)return;
+ demoTimer=setInterval(()=>{if(demoIdx>=t().demoSteps.length-1){demoPlaying=false;clearInterval(demoTimer);demoTimer=null;renderDemoStep()}
+  else{demoIdx++;renderDemoStep()}},3800)}
+function openDemo(){closeAll();demoIdx=0;demoPlaying=true;
+ $("demoView").classList.add("open");document.body.style.overflow="hidden";
  $("demoStatus").textContent=t().demoPlaying;
- const tick=()=>{steps.forEach(s=>s.classList.remove("active"));
-  if(i<steps.length){steps[i].classList.add("active");
-   if(innerWidth<700)steps[i].scrollIntoView({behavior:"smooth",block:"center"});
-   i++}
-  else{clearInterval(demoTimer);$("demoStatus").textContent=t().demoDone}};
- tick();demoTimer=setInterval(tick,1400)}
-function openDemo(){$("demo").scrollIntoView({behavior:"smooth",block:"start"});
- setTimeout(playDemoJourney,450)}
+ renderDemoStep();demoAuto();$("demoView").scrollTop=0}
+function playDemoJourney(){openDemo()}
+function closeDemo(){demoPlaying=false;clearInterval(demoTimer);demoTimer=null;
+ $("demoView").classList.remove("open");document.body.style.overflow="";
+ $("demoStatus").textContent=t().demoDone}
+function demoPause(){demoPlaying=false;clearInterval(demoTimer);demoTimer=null}
+function demoGo(dir){demoPause();
+ if(dir>0&&demoIdx>=t().demoSteps.length-1){closeDemo();return}
+ demoIdx+=dir;renderDemoStep()}
+function demoJump(k){demoPause();demoIdx=k;renderDemoStep()}
+function demoToggle(){if(demoPlaying){demoPause()}
+ else{if(demoIdx>=t().demoSteps.length-1)demoIdx=0;demoPlaying=true}
+ renderDemoStep();demoAuto()}
+function demoCTA(path){closeDemo();startAssistant(path)}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("demoView").classList.contains("open"))closeDemo()});
 /* auth (demo, local) */
 let authMode="in";
 const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return"h"+h};
@@ -773,7 +879,7 @@ function modify(txt){const s=txt.toLowerCase();let changed=false;const d=selecte
  else botSay(A[lang].fallback+" "+(lang==="fr"?"Essayez : manches plus longues, plus foncé, ajouter une ceinture.":"Try: longer sleeves, darker, add a belt."))}
 /* language + currency */
 $("langSel").value=lang;$("curSel").value=currency;
-$("langSel").onchange=e=>{lang=e.target.value;store.set("mm_lang",lang);renderStatic();startTyping()};
+$("langSel").onchange=e=>{lang=e.target.value;store.set("mm_lang",lang);renderStatic();startTyping();if($("demoView").classList.contains("open"))renderDemoStep()};
 $("curSel").onchange=e=>{currency=e.target.value;store.set("mm_cur",currency);renderStatic()};
 renderStatic();startTyping();
 </script>
