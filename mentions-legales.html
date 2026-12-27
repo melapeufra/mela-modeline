@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentions légales - Mela Modeline</title><meta name="description" content="Mentions légales - Mela Modeline">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>body{margin:0;font-family:Manrope,system-ui,sans-serif;color:#241019;background:linear-gradient(180deg,#fff,#fff2f8);line-height:1.75}
+.wrap{width:min(820px,calc(100% - 36px));margin:auto;padding:34px 0 70px}
+header{display:flex;align-items:center;gap:12px;padding:18px 0}header img{width:46px;height:46px;border-radius:12px;object-fit:cover}
+header b{font-size:20px}a{color:#8f0047;font-weight:700}
+h1{font-family:Georgia,serif;font-size:38px;color:#8f0047}
+.card{background:#fff;border:1px solid #f6c9dd;border-radius:24px;padding:30px;box-shadow:0 18px 44px rgba(143,0,71,.09)}
+.lang{margin-left:auto;display:flex;gap:8px}.lang button{border:2px solid #f6c9dd;background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer}
+.lang button.on{background:#e60073;color:#fff;border-color:#e60073}
+footer{margin-top:26px;color:#7a5a68;font-size:14px}footer a{margin-right:16px}</style></head>
+<body><div class="wrap">
+<header><a href="index.html" style="display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none"><img src="logo.jpg" alt="Mela Modeline logo"><b>Mela Modeline</b></a>
+<span class="lang"><button id="bfr" onclick="setL('fr')">FR</button><button id="ben" onclick="setL('en')">EN</button></span></header>
+<div class="card"><h1 id="hfr">Mentions légales</h1><h1 id="hen" style="display:none">Legal notice</h1>
+<div id="cfr"><p>Éditrice du site : Amel Ghribi, fondatrice de Mela Modeline.</p><p>Contact : contact@melamodeline.com</p><p>Hébergement : GitHub Pages (GitHub, Inc.).</p><p>Version démo : les designs, prix, délais et commandes présentés sont simulés. Aucune vente réelle n'est conclue sur ce site.</p><p>Informations d'immatriculation (forme juridique, adresse, SIRET) : à compléter après immatriculation. Texte provisoire, à faire valider par un professionnel du droit.</p></div><div id="cen" style="display:none"><p>Site publisher: Amel Ghribi, founder of Mela Modeline.</p><p>Contact: contact@melamodeline.com</p><p>Hosting: GitHub Pages (GitHub, Inc.).</p><p>Demo version: designs, prices, delays and orders shown are simulated. No real sale is concluded on this website.</p><p>Registration details (legal form, address, SIRET): to be completed after registration. Provisional text, to be validated by a legal professional.</p></div></div>
+<footer>© 2026 Mela Modeline - Amel Ghribi<br><a href="index.html">Accueil / Home</a><a href="contact.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a><a href="cookies.html">Cookies</a><a href="retours.html">Retours</a></footer>
+</div><script>
+function setL(l){try{localStorage.setItem('mm_lang',JSON.stringify(l))}catch(e){}
+document.getElementById('cfr').style.display=l==='fr'?'block':'none';document.getElementById('cen').style.display=l==='en'?'block':'none';
+document.getElementById('hfr').style.display=l==='fr'?'block':'none';document.getElementById('hen').style.display=l==='en'?'block':'none';
+document.getElementById('bfr').classList.toggle('on',l==='fr');document.getElementById('ben').classList.toggle('on',l==='en');
+document.documentElement.lang=l}
+let saved='fr';try{saved=JSON.parse(localStorage.getItem('mm_lang'))||'fr'}catch(e){}setL(saved);
+</script></body></html>

@@ -1,631 +1,741 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ec4899">
-<title>Mela Modeline — AI-Powered Fashion Platform</title>
+<title>Mela Modeline - AI Fashion Platform | One custom piece or your own fashion brand</title>
+<meta name="description" content="Mela Modeline is an AI fashion platform: create one custom piece or launch your own fashion brand. Idea, AI design, 3D preview, on-demand production, delivery. Demo version.">
+<meta property="og:title" content="Mela Modeline - AI Fashion Platform">
+<meta property="og:description" content="One custom piece or your own fashion brand. AI design, 3D preview, production on demand, global delivery.">
+<meta property="og:image" content="https://melamodeline.com/banner.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e60073">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --pink-primary: #ec4899;
-  --pink-dark: #be185d;
-  --pink-light: #fdf2f8;
-  --pink-border: #fbcfe8;
-  --ink: #1f2937;
-  --muted: #6b7280;
-  --line: #e5e7eb;
-  --paper: #fffcfd;
-  --white: #ffffff;
-  --shadow: 0 15px 35px rgba(236, 72, 153, 0.08);
-  --radius: 16px;
-  --max: 1200px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;font-size:16px;line-height:1.6}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.container{width:min(var(--max),calc(100% - 48px));margin:auto}
-
-/* Header & Nav */
-.site-header{height:80px;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--pink-border);position:sticky;top:0;z-index:40}
-.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px;font-family:Manrope,sans-serif;font-weight:800;font-size:24px;color:var(--pink-dark)}
-.brand-icon{width:42px;height:42px;background:var(--pink-primary);color:white;border-radius:12px;display:grid;place-items:center;font-size:20px}
-.nav-links{display:flex;align-items:center;gap:32px;color:var(--muted);font-weight:600;font-size:15px}
-.nav-links a:hover{color:var(--pink-primary)}
-.nav-actions{display:flex;align-items:center;gap:16px}
-
-/* Cart & Notif badges */
-.cart-btn-wrapper{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--pink-light);border-radius:50%;color:var(--pink-dark);cursor:pointer;border:none}
-.cart-count{position:absolute;top:2px;right:2px;background:var(--pink-primary);color:white;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:2px solid white}
-
-/* Cart Drawer */
-.cart-drawer{position:fixed;top:0;right:-400px;width:380px;height:100%;background:white;box-shadow:-5px 0 25px rgba(0,0,0,0.1);z-index:100;transition:.3s ease;padding:25px;display:flex;flex-direction:column}
-.cart-drawer.open{right:0}
-.cart-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
-.cart-items{flex:1;overflow-y:auto;padding:15px 0}
-.cart-item{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:14px}
-.cart-footer{border-top:1px solid var(--line);padding-top:15px}
-
-/* Buttons */
-.btn{border:0;border-radius:12px;padding:12px 22px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s ease;font-size:15px}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(236, 72, 153, 0.2)}
-.btn-primary{background:var(--pink-primary);color:white}
-.btn-primary:hover{background:var(--pink-dark)}
-.btn-outline{background:white;border:2px solid var(--pink-border);color:var(--pink-dark)}
-.btn-small{padding:8px 16px;font-size:14px}
-
-/* Modal Overlay */
-.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:110}
-.modal-card{background:white;padding:30px;border-radius:24px;width:100%;max-width:400px;box-shadow:var(--shadow);border:1px solid var(--pink-border);position:relative}
-.modal-close{position:absolute;top:15px;right:15px;background:none;border:none;font-size:20px;color:var(--muted);cursor:pointer}
-
-/* Hero Section */
-.hero{padding:70px 0 60px;background:radial-gradient(circle at 85% 15%, rgba(236, 72, 153, 0.1) 0%, transparent 45%), linear-gradient(180deg, #ffffff 0%, var(--paper) 100%)}
-.hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--pink-dark);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;background:var(--pink-light);padding:6px 14px;border-radius:20px;margin-bottom:18px}
-h1{font-family:Manrope,sans-serif;font-size:clamp(38px,5vw,58px);line-height:1.1;color:var(--ink);margin:0 0 20px}
-h1 span{color:var(--pink-primary)}
-.hero-copy p{font-size:18px;color:var(--muted);line-height:1.7;margin-bottom:30px}
-
-/* Hero Card */
-.hero-card{background:white;border:1px solid var(--pink-border);border-radius:24px;padding:30px;box-shadow:var(--shadow)}
-.hero-card h3{font-family:Manrope,sans-serif;font-size:22px;color:var(--pink-dark);margin-top:0;margin-bottom:15px}
-.form-group{margin-bottom:12px}
-.form-group label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase}
-.input-field{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--ink);outline:none}
-.input-field:focus{border-color:var(--pink-primary);box-shadow:0 0 0 3px rgba(236,72,153,0.15)}
-
-/* Result Box & 3D Preview Frame */
-#resultContainer {margin-top: 15px; text-align: center;}
-#resultImage {max-width: 100%; height: 280px; object-fit: cover; border-radius: 12px; margin-top: 10px; display: none; box-shadow: var(--shadow);}
-.view-3d-badge{display:inline-block; background:#0284c7; color:white; font-size:11px; padding:3px 8px; border-radius:6px; margin-bottom:8px;}
-
-/* Sections */
-.section{padding:80px 0}
-.section-title{text-align:center;max-width:700px;margin:0 auto 50px}
-.section-title h2{font-family:Manrope,sans-serif;font-size:36px;color:var(--ink);margin-bottom:12px}
-.section-title p{color:var(--muted);font-size:17px;margin:0}
-
-/* Features Grid */
-.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.feature-card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:0 4px 20px rgba(0,0,0,0.02);transition:.2s}
-.feature-card:hover{border-color:var(--pink-border);box-shadow:var(--shadow);transform:translateY(-3px)}
-.feature-icon{width:50px;height:50px;background:var(--pink-light);color:var(--pink-primary);border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:20px}
-.feature-card h3{font-family:Manrope,sans-serif;font-size:20px;margin-bottom:10px;color:var(--ink)}
-.feature-card p{color:var(--muted);font-size:15px;margin:0}
-
-/* Community Section */
-.community-section{background:var(--pink-light);border-radius:28px;padding:60px 40px;margin:40px 0;border:1px solid var(--pink-border)}
-.community-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:30px}
-.community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.post-card{background:white;border-radius:var(--radius);overflow:hidden;border:1px solid var(--pink-border);box-shadow:0 4px 15px rgba(236,72,153,0.05)}
-.post-image{height:200px;background:#fbcfe8;position:relative;display:flex;align-items:center;justify-content:center;color:var(--pink-dark);font-weight:700;font-size:14px}
-.post-content{padding:20px}
-.post-author{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.author-avatar{width:36px;height:36px;background:var(--pink-primary);color:white;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px}
-.post-actions{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:15px;padding-top:12px;color:var(--muted);font-size:14px}
-
-/* Founder / About */
-.founder-box{background:white;border:1px solid var(--pink-border);border-radius:28px;padding:50px;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center;box-shadow:var(--shadow)}
-.founder-badge{display:inline-block;background:var(--pink-light);color:var(--pink-dark);font-weight:700;font-size:12px;padding:6px 12px;border-radius:20px;text-transform:uppercase;margin-bottom:15px}
-.founder-box h3{font-family:Manrope,sans-serif;font-size:28px;margin-bottom:15px}
-.founder-box p{color:var(--muted);margin-bottom:20px}
-
-/* Footer */
-footer{background:var(--pink-dark);color:white;padding:50px 0 25px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:40px}
-.footer-grid p{color:rgba(255,255,255,0.8);font-size:14px;max-width:300px;margin-top:12px}
-.footer-grid h4{font-size:14px;color:white;margin:0 0 16px;text-transform:uppercase;letter-spacing:.08em}
-.footer-grid a{display:block;color:rgba(255,255,255,0.8);font-size:14px;margin:8px 0}
-.footer-grid a:hover{color:white}
-.copyright{border-top:1px solid rgba(255,255,255,0.2);padding-top:20px;color:rgba(255,255,255,0.6);font-size:13px;display:flex;justify-content:space-between}
-
-@media(max-width:900px){
-  .hero-grid{grid-template-columns:1fr}
-  .features-grid{grid-template-columns:1fr}
-  .community-grid{grid-template-columns:1fr}
-  .founder-box{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr}
-  .nav-links{display:none}
-}
+:root{--pink:#e60073;--pink2:#ff4da6;--deep:#8f0047;--ink:#241019;--muted:#7a5a68;--line:#f6c9dd;--paper:#fff8fb;--card:#ffffff;--gold:#c9a24b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+h1,h2,h3,.serif{font-family:"Playfair Display",serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+.mesh{position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 50% at 15% 10%,rgba(255,77,166,.28),transparent 60%),radial-gradient(50% 45% at 88% 18%,rgba(230,0,115,.20),transparent 60%),radial-gradient(55% 50% at 55% 95%,rgba(201,162,75,.18),transparent 60%),linear-gradient(180deg,#fff,#fff2f8);background-size:200% 200%;animation:mesh 16s ease-in-out infinite alternate}
+@keyframes mesh{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+#particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;height:72px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px}
+.brand img{width:44px;height:44px;object-fit:cover;border-radius:12px;box-shadow:0 6px 18px rgba(230,0,115,.25)}
+.nav nav{display:flex;gap:24px;margin-left:auto;color:var(--muted);font-weight:700;font-size:15px}
+.nav nav a:hover{color:var(--pink)}
+select.sel{border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;font-weight:700;color:var(--deep)}
+.btn{border:0;border-radius:999px;padding:13px 24px;font-weight:800;display:inline-flex;align-items:center;gap:8px;justify-content:center;transition:.25s;font-size:15px}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:linear-gradient(120deg,var(--pink),var(--pink2));color:#fff;box-shadow:0 12px 28px rgba(230,0,115,.32)}
+.btn-o{background:#fff;border:2px solid var(--line);color:var(--deep)}
+.btn-s{padding:9px 16px;font-size:14px}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:19px}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--pink);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.hero{padding:64px 0 30px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#ffe3f0;color:var(--deep);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 15px;border-radius:999px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.04;margin:20px 0 16px}
+.hero h1 .grad{background:linear-gradient(100deg,var(--pink),var(--pink2),var(--gold),var(--pink));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.hero p.lead{font-size:18px;color:var(--muted);line-height:1.7;max-width:560px}
+.typing{font-weight:800;color:var(--deep);min-height:28px;font-size:18px}
+.caret{display:inline-block;width:2px;height:1em;background:var(--pink);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.demo-note{margin-top:16px;font-size:13px;color:var(--muted)}
+.hero-visual{position:relative}
+.hero-visual .banner{width:100%;border-radius:28px;box-shadow:0 30px 70px rgba(143,0,71,.22);display:block;animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.float-card{position:absolute;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;padding:13px 16px;box-shadow:0 16px 40px rgba(143,0,71,.16);font-weight:800;font-size:14px;animation:floaty 6s ease-in-out infinite}
+.fc1{top:18px;left:-14px}.fc2{bottom:26px;right:-8px;animation-delay:1.4s}
+.float-card small{display:block;color:var(--muted);font-weight:600}
+.waves{width:100%;height:90px;display:block;margin-top:10px}
+.wave{fill:none;stroke-width:2.5;opacity:.55;stroke-dasharray:8 7;animation:dash 14s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-600}}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.7);padding:14px 0}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scroll 26s linear infinite;font-weight:800;color:var(--deep);letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:74px 0}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 44px}
+.sec-head h2{font-size:clamp(30px,4.4vw,44px);margin:14px 0 10px}
+.sec-head p{color:var(--muted);font-size:17px;line-height:1.65}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 14px 36px rgba(143,0,71,.07);transition:.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 24px 50px rgba(143,0,71,.14)}
+.card .ic{font-size:30px;margin-bottom:14px}
+.card h3{font-size:23px;margin:0 0 10px}.card p{color:var(--muted);line-height:1.65}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center;position:relative}
+.step b{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(120deg,var(--pink),var(--pink2));color:#fff}
+.step.active{border-color:var(--pink);box-shadow:0 16px 36px rgba(230,0,115,.22);transform:translateY(-5px)}
+.step{transition:.45s}.step p{color:var(--muted);font-size:14px}
+.tag{display:inline-block;background:#ffe3f0;color:var(--deep);font-weight:800;font-size:12px;padding:5px 11px;border-radius:999px;letter-spacing:.05em;text-transform:uppercase}
+.price{font-size:30px;font-weight:800;color:var(--deep)}
+ul.tick{list-style:none;padding:0;line-height:2;color:var(--muted)}ul.tick li:before{content:"✦ ";color:var(--pink);font-weight:800}
+.studio{background:linear-gradient(160deg,#fff,#ffeef6);border:1px solid var(--line);border-radius:30px;padding:34px;box-shadow:0 26px 60px rgba(143,0,71,.12)}
+label.lab{display:block;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+input.inp,select.inp,textarea.inp{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:#fff;font:inherit}
+input.inp:focus,select.inp:focus,textarea.inp:focus{outline:2px solid rgba(230,0,115,.35);border-color:var(--pink)}
+.designs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.design{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px;text-align:center;transition:.3s;animation:pop .55s ease both}
+.design:nth-child(2){animation-delay:.12s}.design:nth-child(3){animation-delay:.24s}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.design.sel{border-color:var(--pink);box-shadow:0 18px 40px rgba(230,0,115,.2)}
+.design svg{width:100%;height:210px}
+.design h4{margin:8px 0 4px}.design p{margin:0;color:var(--muted);font-size:13px}
+.shimmer{height:230px;border-radius:20px;background:linear-gradient(100deg,#ffe3f0 40%,#fff 50%,#ffe3f0 60%);background-size:220% 100%;animation:shim 1.1s linear infinite;display:grid;place-items:center;font-weight:800;color:var(--deep)}
+@keyframes shim{to{background-position:-220% 0}}
+.example{overflow:hidden;padding:0}.example .art{height:215px;display:grid;place-items:center}.example .art svg{height:200px}
+.example .body{padding:20px 24px 24px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px 20px;margin-bottom:12px}
+.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--muted);line-height:1.65}
+.founder{display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:30px;padding:36px}
+.avatar{width:150px;height:150px;border-radius:50%;margin:auto;display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:52px;color:#fff;background:linear-gradient(135deg,var(--pink),var(--gold));box-shadow:0 20px 44px rgba(230,0,115,.3);animation:floaty 6s ease-in-out infinite}
+footer{background:linear-gradient(160deg,var(--deep),#5c0030);color:#ffd9ea;padding:56px 0 28px;margin-top:30px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:34px}
+footer a{display:block;margin:9px 0;color:#ffc4dd}footer a:hover{color:#fff}
+footer h4{color:#fff;margin:0 0 14px}
+.copy{border-top:1px solid rgba(255,255,255,.22);margin-top:34px;padding-top:20px;font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* chat */
+#chatFab{position:fixed;right:20px;bottom:20px;z-index:90;border:0;border-radius:999px;padding:16px 22px;background:linear-gradient(120deg,var(--pink),var(--pink2));color:#fff;font-weight:800;box-shadow:0 18px 42px rgba(230,0,115,.4);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+#chat{position:fixed;right:20px;bottom:88px;z-index:91;width:min(410px,calc(100vw - 28px));height:min(640px,calc(100dvh - 120px));background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 34px 80px rgba(92,0,48,.3);display:none;flex-direction:column;overflow:hidden}
+#chat.open{display:flex;animation:pop .4s ease both}
+.chat-head{background:linear-gradient(120deg,var(--pink),var(--deep));color:#fff;padding:16px 18px;display:flex;gap:12px;align-items:center}
+.chat-head img{width:42px;height:42px;border-radius:12px;object-fit:cover}
+.chat-head b{font-size:17px}.chat-head small{display:block;opacity:.88}
+.chat-head button{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:17px}
+#msgs{flex:1;overflow-y:auto;padding:16px;background:linear-gradient(180deg,#fff8fb,#fff)}
+.msg{max-width:86%;padding:12px 15px;border-radius:18px;margin:0 0 11px;line-height:1.55;font-size:15px;animation:pop .35s ease both;white-space:pre-wrap}
+.msg.bot{background:#ffeef6;border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{background:linear-gradient(120deg,var(--pink),var(--pink2));color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+.msg .designs{grid-template-columns:1fr 1fr 1fr;gap:8px}.msg .design{padding:8px}.msg .design svg{height:110px}
+.msg .design h4{font-size:13px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.quick button{border:1.5px solid var(--pink);color:var(--deep);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;transition:.2s}
+.quick button:hover{background:var(--pink);color:#fff}
+.chat-in{display:flex;gap:9px;padding:13px;border-top:1px solid var(--line);background:#fff}
+.chat-in input{flex:1;border:1px solid var(--line);border-radius:999px;padding:12px 16px;font:inherit}
+.chat-in button{border:0;border-radius:50%;width:47px;height:47px;background:linear-gradient(120deg,var(--pink),var(--pink2));color:#fff;font-size:18px}
+.typing-dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pink);margin-right:4px;animation:dot 1s infinite}
+.typing-dots span:nth-child(2){animation-delay:.18s}.typing-dots span:nth-child(3){animation-delay:.36s}
+@keyframes dot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-6px);opacity:1}}
+/* drawer + modal */
+#drawer{position:fixed;top:0;right:-420px;width:min(400px,92vw);height:100dvh;background:#fff;z-index:100;transition:.35s;box-shadow:-18px 0 50px rgba(92,0,48,.2);display:flex;flex-direction:column;padding:24px}
+#drawer.open{right:0}
+#overlay{position:fixed;inset:0;background:rgba(60,0,32,.45);backdrop-filter:blur(4px);z-index:99;display:none}
+#overlay.on{display:block}
+.modal{position:fixed;inset:0;z-index:101;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-card{background:#fff;border-radius:26px;width:min(560px,100%);max-height:92dvh;overflow-y:auto;padding:30px;box-shadow:0 34px 80px rgba(92,0,48,.35);animation:pop .4s ease both;position:relative}
+.x{position:absolute;top:14px;right:14px;border:0;background:#ffeef6;width:36px;height:36px;border-radius:50%;font-size:17px;color:var(--deep)}
+.cart-item{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:13px 0}
+.row{display:flex;justify-content:space-between;margin:9px 0;color:var(--muted)} .row b{color:var(--ink)}
+.total{font-size:19px;border-top:2px dashed var(--line);padding-top:13px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1;border:2px solid var(--line);background:#fff;border-radius:999px;padding:11px;font-weight:800;color:var(--muted)}
+.tabs button.on{border-color:var(--pink);color:var(--deep);background:#ffeef6}
+.err{color:#b00020;font-weight:700;font-size:14px;min-height:20px}
+.ok{color:#137547;font-weight:700}
+.stage{perspective:900px;text-align:center;padding:10px}
+#mannequin{width:230px;height:330px;margin:auto;transition:transform .15s linear;transform-style:preserve-3d}
+#mannequin svg{width:100%;height:100%;filter:drop-shadow(0 24px 24px rgba(143,0,71,.25))}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.timeline{list-style:none;padding:0}.timeline li{padding:10px 0 10px 34px;position:relative;color:var(--muted)}
+.timeline li:before{content:"";position:absolute;left:8px;top:16px;width:13px;height:13px;border-radius:50%;background:#f3b8d2}
+.timeline li.done{color:var(--ink);font-weight:700}.timeline li.done:before{background:var(--pink);box-shadow:0 0 0 5px #ffe3f0}
+table.tech{width:100%;border-collapse:collapse}table.tech td{border-bottom:1px solid var(--line);padding:9px 4px}table.tech td:first-child{color:var(--muted);font-weight:700;width:42%}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;z-index:120;font-weight:700;transition:.4s;box-shadow:0 18px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:960px){.hero-grid,.grid2,.founder{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.nav nav{display:none}.foot{grid-template-columns:1fr 1fr}.designs{grid-template-columns:1fr}.fc1{left:6px}.fc2{right:6px}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.brand span{display:none}.hero{padding-top:36px}section{padding:52px 0}.studio{padding:22px}}
 </style>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="container nav">
-    <a href="#" class="brand">
-      <div class="brand-icon"><i class="fa-solid fa-shirt"></i></div>
-      Mela Modeline
-    </a>
-    <nav class="nav-links">
-      <a href="#features">Services</a>
-      <a href="#ai-studio">AI Studio & 3D</a>
-      <a href="#community">Community</a>
-      <a href="#about">About</a>
-    </nav>
-    <div class="nav-actions">
-      <!-- Bouton Panier -->
-      <button class="cart-btn-wrapper" onclick="toggleCart()">
-        <i class="fa-solid fa-bag-shopping"></i>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-      <div id="authActions">
-        <button class="btn btn-outline btn-small" onclick="openModal('login')">Login</button>
-        <button class="btn btn-primary btn-small" onclick="openModal('signup')">Get Started</button>
-      </div>
-      <div id="userProfileDisplay" style="display:none; align-items:center; gap:10px;">
-        <span id="userNameBadge" style="font-weight:700; color:var(--pink-dark); font-size:14px;"></span>
-        <button class="btn btn-outline btn-small" onclick="logout()">Déconnexion</button>
-      </div>
-    </div>
-  </div>
-</header>
-
-<!-- TIROIR PANIER -->
-<div class="cart-drawer" id="cartDrawer">
-  <div class="cart-header">
-    <h3 style="margin:0; color:var(--pink-dark);">Mon Panier</h3>
-    <button onclick="toggleCart()" style="background:none; border:none; font-size:18px; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
-  </div>
-  <div class="cart-items" id="cartItemsList">
-    <p style="color:var(--muted); text-align:center; margin-top:40px;">Votre panier est vide.</p>
-  </div>
-  <div class="cart-footer">
-    <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:15px;">
-      <span>Total :</span>
-      <span id="cartTotalPrice">0.00 €</span>
-    </div>
-    <button class="btn btn-primary" style="width:100%;" onclick="checkout()">Passer la commande</button>
-  </div>
-</div>
-
-<!-- MODALE AUTH -->
-<div class="modal-overlay" id="authModal">
-  <div class="modal-card">
-    <button class="modal-close" onclick="closeModal()">&times;</button>
-    <h3 id="modalTitle" style="color:var(--pink-dark); margin-top:0;">Connexion</h3>
-    <form id="authForm">
-      <div class="form-group" id="nameGroup" style="display:none;">
-        <label>Nom complet</label>
-        <input class="input-field" id="authName" placeholder="Amel Ghribi">
-      </div>
-      <div class="form-group">
-        <label>Email</label>
-        <input class="input-field" type="email" id="authEmail" placeholder="votre@email.com" required>
-      </div>
-      <div class="form-group">
-        <label>Mot de passe</label>
-        <input class="input-field" type="password" id="authPassword" placeholder="••••••••" required>
-      </div>
-      <button type="submit" class="btn btn-primary" id="authSubmitBtn" style="width:100%; margin-top:10px;">Se connecter</button>
-    </form>
-  </div>
-</div>
+<div class="mesh"></div><canvas id="particles"></canvas>
+<header><div class="wrap nav">
+<a class="brand" href="#"><img src="logo.jpg" alt="Mela Modeline logo"><span>Mela Modeline</span></a>
+<nav>
+<a href="#offers" data-i="navOffers"></a><a href="#demo" data-i="navDemo"></a><a href="#studio" data-i="navStudio"></a><a href="#examples" data-i="navExamples"></a><a href="#faq" data-i="navFaq"></a>
+</nav>
+<select class="sel" id="langSel" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option></select>
+<select class="sel" id="curSel" aria-label="Currency"><option value="EUR">EUR €</option><option value="USD">USD $</option><option value="GBP">GBP £</option></select>
+<button class="icon-btn" id="cartBtn" aria-label="Cart">🛍<span class="badge" id="cartCount">0</span></button>
+<span id="authArea"></span>
+</div></header>
 
 <main>
-  <!-- HERO SECTION -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> AI-Powered Fashion Platform</span>
-        <h1>Design your wardrobe, <span>launch your brand.</span></h1>
-        <p>Revolutionizing the fashion industry by enabling users to design their own clothes with generative AI, visualize creations in 3D, and share or sell within Mela Modeline's community.</p>
-        <div style="display:flex; gap:12px;">
-          <a href="#ai-studio" class="btn btn-primary">Try AI Studio <i class="fa-solid fa-arrow-right"></i></a>
-          <a href="#community" class="btn btn-outline">Explore Community</a>
-        </div>
-      </div>
-      
-      <!-- AI STUDIO & 3D GENERATOR CARD -->
-      <div class="hero-card" id="ai-studio">
-        <h3><i class="fa-solid fa-sparkles" style="color:var(--pink-primary);"></i> AI & 3D Clothing Studio</h3>
-        <form id="generateForm">
-          <div class="form-group">
-            <label>Describe your dream outfit</label>
-            <input class="input-field" id="promptInput" placeholder="e.g. Pastel pink silk midi dress with puff sleeves" required>
-          </div>
-          <div class="form-group">
-            <label>Select Style / Fabric</label>
-            <select class="input-field" id="fabricSelect">
-              <option value="Sustainable Cotton">Sustainable Cotton</option>
-              <option value="Luxurious Silk">Luxurious Silk</option>
-              <option value="Denim & Streetwear">Denim & Streetwear</option>
-              <option value="Custom Tailored Fit">Custom Tailored Fit</option>
-            </select>
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-            <div class="form-group">
-              <label>Size</label>
-              <select class="input-field" id="sizeSelect">
-                <option value="XS">XS</option>
-                <option value="S">S</option>
-                <option value="M" selected>M</option>
-                <option value="L">L</option>
-                <option value="XL">XL</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Color</label>
-              <select class="input-field" id="colorSelect">
-                <option value="Pastel Pink">Pastel Pink</option>
-                <option value="Elegant Black">Elegant Black</option>
-                <option value="Pure White">Pure White</option>
-                <option value="Carmine Red">Carmine Red</option>
-                <option value="Navy Blue">Navy Blue</option>
-              </select>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%; margin-top:10px;">Generate AI & 3D Render <i class="fa-solid fa-cube"></i></button>
-        </form>
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<span class="eyebrow" data-i="eyebrow"></span>
+<h1><span data-i="h1a"></span> <span class="grad" data-i="h1b"></span></h1>
+<p class="lead" data-i="lead"></p>
+<div class="typing"><span id="typeTxt"></span><span class="caret"></span></div>
+<div class="hero-ctas">
+<button class="btn btn-p" onclick="startAssistant('piece')" data-i="ctaPiece"></button>
+<button class="btn btn-o" onclick="startAssistant('brand')" data-i="ctaBrand"></button>
+<a class="btn btn-o" href="#demo" data-i="ctaDemo"></a>
+</div>
+<p class="demo-note" data-i="demoNote"></p>
+</div>
+<div class="hero-visual">
+<img class="banner" src="banner.jpg" alt="Mela Modeline - AI Fashion Platform, 3D Design, Brand Launch, Global Delivery">
+<div class="float-card fc1">✦ <span data-i="fc1"></span><small data-i="fc1s"></small></div>
+<div class="float-card fc2">👗 <span data-i="fc2"></span><small data-i="fc2s"></small></div>
+</div>
+</div>
+<svg class="waves" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+<path class="wave" stroke="#e60073" d="M0,45 C200,5 400,85 600,45 C800,5 1000,85 1200,45"/>
+<path class="wave" stroke="#ff4da6" d="M0,60 C220,20 420,95 640,58 C860,22 1020,92 1200,55"/>
+<path class="wave" stroke="#c9a24b" d="M0,32 C240,70 460,0 680,36 C900,72 1040,8 1200,34"/>
+</svg>
+</section>
 
-        <div id="resultContainer">
-          <p id="loadingText" style="display:none; color:var(--pink-dark); font-weight:700; margin-top:15px;"><i class="fa-solid fa-spinner fa-spin"></i> Generating AI 3D design...</p>
-          <div id="view3dBadge" style="display:none;" class="view-3d-badge"><i class="fa-solid fa-cube"></i> 3D Avatars Simulation Ready</div>
-          <img id="resultImage" alt="AI Generated Design">
-          <button class="btn btn-outline btn-small" id="addToCartBtn" style="display:none; width:100%; margin-top:15px;" onclick="addGeneratedToCart()">Ajouter au panier ($85)</button>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="marquee"><div class="marquee-track" id="marquee"></div></div>
 
-  <!-- FEATURES SECTION -->
-  <section class="section" id="features">
-    <div class="container">
-      <div class="section-title">
-        <span class="eyebrow">What We Offer</span>
-        <h2>Fashion, Simplified & Personalized</h2>
-        <p>Combining traditional tailoring with cutting-edge AI technology for the perfect fit.</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-          <h3>AI-Powered Design</h3>
-          <p>Generate unique clothing designs instantly using advanced text-to-image AI, ensuring your unique style shines.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fa-solid fa-cube"></i></div>
-          <h3>3D Visualization</h3>
-          <p>See your creations come to life on personalized avatars before production, ensuring zero buyer's remorse.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
-          <h3>Smart Delivery</h3>
-          <p>Seamless ordering and automated delivery straight to your doorstep with perfect sizing tailored to your exact body metrics.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="demo"><div class="wrap">
+<div class="sec-head reveal"><span class="tag" data-i="demoTag"></span><h2 data-i="demoH"></h2><p data-i="demoP"></p>
+<button class="btn btn-p" id="playDemo" data-i="playDemo"></button></div>
+<div class="steps" id="demoSteps"></div>
+</div></section>
 
-  <!-- COMMUNITY SECTION -->
-  <section class="section" style="background:var(--paper);" id="community">
-    <div class="container">
-      <div class="community-section">
-        <div class="community-header">
-          <div>
-            <span class="eyebrow"><i class="fa-solid fa-users"></i> Social Hub</span>
-            <h2 style="margin:8px 0 0; font-family:Manrope,sans-serif; font-size:32px;">Mela Modeline's Community</h2>
-            <p style="color:var(--muted); margin:0;">A dedicated space for designers and creators to share, showcase, and sell their custom designs.</p>
-          </div>
-          <button class="btn btn-primary" onclick="alert('Share design feature active!')"><i class="fa-solid fa-plus"></i> Share Design</button>
-        </div>
-        <div class="community-grid">
-          <div class="post-card">
-            <div class="post-image" style="background: linear-gradient(135deg, #fbcfe8, #f43f5e); color:white;">
-              <span>3D Render #042</span>
-            </div>
-            <div class="post-content">
-              <div class="post-author">
-                <div class="author-avatar">AG</div>
-                <div>
-                  <div style="font-weight:700; font-size:14px;">Amel Ghribi</div>
-                  <div style="font-size:12px; color:var(--muted);">Founder & Designer</div>
-                </div>
-              </div>
-              <p style="font-size:14px; color:var(--ink); margin:0;">"Just finalized my sustainable silk evening gown collection. What do you think?"</p>
-              <div class="post-actions">
-                <span><i class="fa-solid fa-heart" style="color:var(--pink-primary);"></i> 142 likes</span>
-                <button class="btn btn-outline btn-small" onclick="addToCart('Silk Evening Gown (Amel)', 85, 'Size: M | Color: Pink')">View & Buy ($85)</button>
-              </div>
-            </div>
-          </div>
-          <div class="post-card">
-            <div class="post-image" style="background: linear-gradient(135deg, #fed7aa, #fb923c); color:white;">
-              <span>3D Render #089</span>
-            </div>
-            <div class="post-content">
-              <div class="post-author">
-                <div class="author-avatar" style="background:#fb923c;">SO</div>
-                <div>
-                  <div style="font-weight:700; font-size:14px;">Sophie M.</div>
-                  <div style="font-size:12px; color:var(--muted);">Independent Creator</div>
-                </div>
-              </div>
-              <p style="font-size:14px; color:var(--ink); margin:0;">"Testing out custom streetwear hoodies with AI geometric prints. Available in the store!"</p>
-              <div class="post-actions">
-                <span><i class="fa-solid fa-heart" style="color:var(--pink-primary);"></i> 98 likes</span>
-                <button class="btn btn-outline btn-small" onclick="addToCart('Streetwear Hoodie (Sophie)', 65, 'Size: L | Color: Black')">View & Buy ($65)</button>
-              </div>
-            </div>
-          </div>
-          <div class="post-card">
-            <div class="post-image" style="background: linear-gradient(135deg, #bae6fd, #0284c7); color:white;">
-              <span>3D Render #112</span>
-            </div>
-            <div class="post-content">
-              <div class="post-author">
-                <div class="author-avatar" style="background:#0284c7;">KL</div>
-                <div>
-                  <div style="font-weight:700; font-size:14px;">Karim L.</div>
-                  <div style="font-size:12px; color:var(--muted);">Stylist & Tailor</div>
-                </div>
-              </div>
-              <p style="font-size:14px; color:var(--ink); margin:0;">"Perfect-fit oversized linen shirt designed in 2 clicks. Loving this platform!"</p>
-              <div class="post-actions">
-                <span><i class="fa-solid fa-heart" style="color:var(--pink-primary);"></i> 215 likes</span>
-                <button class="btn btn-outline btn-small" onclick="addToCart('Oversized Linen Shirt (Karim)', 50, 'Size: M | Color: White')">View & Buy ($50)</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="offers" style="padding-top:10px"><div class="wrap">
+<div class="sec-head reveal"><span class="tag" data-i="offersTag"></span><h2 data-i="offersH"></h2><p data-i="offersP"></p></div>
+<div class="grid2">
+<article class="card reveal"><div class="ic">👗</div><h3 data-i="offer1H"></h3><p data-i="offer1P"></p>
+<ul class="tick" id="offer1List"></ul>
+<p><span class="tag" data-i="demoPriceTag"></span></p><p class="price" data-price="89"></p><p data-i="offer1Delay"></p>
+<button class="btn btn-p" onclick="startAssistant('piece')" data-i="ctaPiece"></button></article>
+<article class="card reveal"><div class="ic">✦</div><h3 data-i="offer2H"></h3><p data-i="offer2P"></p>
+<ul class="tick" id="offer2List"></ul>
+<p><span class="tag" data-i="demoPriceTag"></span></p><p class="price" data-price="490"></p><p data-i="offer2Delay"></p>
+<button class="btn btn-p" onclick="startAssistant('brand')" data-i="ctaBrand"></button></article>
+</div>
+<div class="grid3" style="margin-top:24px">
+<div class="card reveal"><div class="ic">🤖</div><h3 data-i="feat1H"></h3><p data-i="feat1P"></p></div>
+<div class="card reveal"><div class="ic">🧵</div><h3 data-i="feat2H"></h3><p data-i="feat2P"></p></div>
+<div class="card reveal"><div class="ic">🌍</div><h3 data-i="feat3H"></h3><p data-i="feat3P"></p></div>
+</div>
+</div></section>
 
-  <!-- FOUNDER / ABOUT SECTION -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="founder-box">
-        <div>
-          <span class="founder-badge">Founder's Vision</span>
-          <h3>Meet Amel Ghribi</h3>
-          <p>Founded in Marseille (2025) and backed by a passion for fashion and technology, Amel envisioned a world where anyone can express their uniqueness without retail frustrations.</p>
-          <p>Whether you want to personalize your wardrobe or start your own fashion brand, Mela Modeline makes it possible all from the comfort of your home.</p>
-        </div>
-        <div style="background:var(--pink-light); border-radius:20px; padding:30px; border:1px solid var(--pink-border);">
-          <h4 style="margin-top:0; color:var(--pink-dark); font-size:20px;"><i class="fa-solid fa-bullseye"></i> Our Core Mission</h4>
-          <ul style="padding-left:20px; color:var(--muted); line-height:1.8; margin-bottom:0;">
-            <li><strong>Inclusivity:</strong> Perfect fit for all body types.</li>
-            <li><strong>Sustainability:</strong> On-demand production to eliminate textile waste.</li>
-            <li><strong>Empowerment:</strong> Turn single pieces into an entire fashion brand.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="studio" style="padding-top:10px"><div class="wrap">
+<div class="sec-head reveal"><span class="tag" data-i="studioTag"></span><h2 data-i="studioH"></h2><p data-i="studioP"></p></div>
+<div class="studio reveal">
+<form id="genForm">
+<label class="lab" data-i="promptLab"></label>
+<input class="inp" id="prompt" required>
+<div class="grid3" style="gap:14px">
+<div><label class="lab" data-i="typeLab"></label><select class="inp" id="gType"></select></div>
+<div><label class="lab" data-i="fabricLab"></label><select class="inp" id="gFabric"></select></div>
+<div><label class="lab" data-i="colorLab"></label><select class="inp" id="gColor"></select></div>
+<div><label class="lab" data-i="sizeLab"></label><select class="inp" id="gSize"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
+<div><label class="lab" data-i="styleLab"></label><select class="inp" id="gStyle"></select></div>
+<div><label class="lab" data-i="qtyLab"></label><input class="inp" id="gQty" type="number" min="1" max="500" value="1"></div>
+</div>
+<p class="err" id="genErr"></p>
+<button class="btn btn-p" style="width:100%" id="genBtn" data-i="generate"></button>
+</form>
+<div id="genOut"></div>
+<div id="genActions" style="display:none;gap:10px;flex-wrap:wrap;margin-top:18px">
+<button class="btn btn-p btn-s" onclick="addSelectedToCart(false)" data-i="addCart"></button>
+<button class="btn btn-o btn-s" onclick="addSelectedToCart(true)" data-i="viewBuy"></button>
+<button class="btn btn-o btn-s" onclick="shareSelected()" data-i="share"></button>
+<button class="btn btn-o btn-s" onclick="open3D(selectedDesign)" data-i="view3d"></button>
+<button class="btn btn-o btn-s" onclick="openTech(selectedDesign)" data-i="techSheet"></button>
+<button class="btn btn-o btn-s" onclick="saveProject(selectedDesign)" data-i="saveProject"></button>
+</div>
+</div>
+</div></section>
+
+<section id="examples" style="padding-top:10px"><div class="wrap">
+<div class="sec-head reveal"><span class="tag" data-i="exTag"></span><h2 data-i="exH"></h2><p data-i="exP"></p></div>
+<div class="grid3" id="exampleGrid"></div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="founder reveal">
+<div style="text-align:center"><div class="avatar">AG</div><h3 style="margin:18px 0 4px">Amel Ghribi</h3><p style="color:var(--muted);margin:0" data-i="founderRole"></p></div>
+<div><span class="tag" data-i="founderTag"></span><h2 class="serif" style="font-size:34px" data-i="founderH"></h2><p style="color:var(--muted);line-height:1.75" data-i="founderP"></p>
+<button class="btn btn-p" onclick="startAssistant()" data-i="talkAssistant"></button></div>
+</div>
+</div></section>
+
+<section id="faq" style="padding-top:10px"><div class="wrap faq">
+<div class="sec-head reveal"><span class="tag">FAQ</span><h2 data-i="faqH"></h2></div>
+<div id="faqList"></div>
+</div></section>
 </main>
 
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div style="font-family:Manrope,sans-serif; font-weight:800; font-size:22px; color:white; display:flex; align-items:center; gap:10px;">
-          <div style="width:32px;height:32px;background:white;color:var(--pink-primary);border-radius:8px;display:grid;place-items:center;"><i class="fa-solid fa-shirt"></i></div>
-          Mela Modeline
-        </div>
-        <p>An AI-powered assistant revolutionizing the fashion industry through AI design, 3D visualization, and community sharing.</p>
-      </div>
-      <div>
-        <h4>Platform</h4>
-        <a href="#features">AI Design</a>
-        <a href="#community">Community Feed</a>
-        <a href="#ai-studio">3D Studio</a>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <a href="#about">About Us</a>
-        <a href="#about">Founder (Amel Ghribi)</a>
-        <a href="#about">Marseille, France</a>
-      </div>
-    </div>
-    <div class="copyright">
-      <span>© 2026 Mela Modeline. SAS Marseille. All rights reserved.</span>
-      <span>Platform Status: Online</span>
-    </div>
-  </div>
-</footer>
+<footer><div class="wrap">
+<div class="foot">
+<div><div class="brand" style="color:#fff"><img src="logo.jpg" alt="Mela Modeline logo"><span>Mela Modeline</span></div>
+<p data-i="footP"></p></div>
+<div><h4 data-i="footPlatform"></h4><a href="#offers" data-i="navOffers"></a><a href="#demo" data-i="navDemo"></a><a href="#studio" data-i="navStudio"></a><a href="#examples" data-i="navExamples"></a></div>
+<div><h4 data-i="footLegal"></h4><a href="mentions-legales.html" data-i="legalNotice"></a><a href="cgv.html" data-i="terms"></a><a href="confidentialite.html" data-i="privacy"></a><a href="cookies.html">Cookies</a><a href="retours.html" data-i="returns"></a></div>
+<div><h4>Contact</h4><a href="contact.html">Contact</a><a href="mailto:contact@melamodeline.com">contact@melamodeline.com</a><p data-i="footDemo"></p></div>
+</div>
+<div class="copy"><span>© 2026 Mela Modeline - Amel Ghribi, <span data-i="founderRole"></span></span><span data-i="footStatus"></span></div>
+</div></footer>
 
+<button id="chatFab" onclick="toggleChat(true)"></button>
+<div id="chat" role="dialog" aria-label="Mela assistant">
+<div class="chat-head"><img src="logo.jpg" alt=""><div><b>Mela</b><small data-i="chatSub"></small></div><button onclick="toggleChat(false)" aria-label="Close">✕</button></div>
+<div id="msgs"></div>
+<div class="chat-in"><input id="chatInput" autocomplete="off"><button onclick="sendChat()" aria-label="Send">➤</button></div>
+</div>
+
+<div id="overlay" onclick="closeAll()"></div>
+<aside id="drawer">
+<div style="display:flex;align-items:center;justify-content:space-between"><h3 class="serif" style="font-size:26px;margin:0" data-i="cartH"></h3><button class="x" style="position:static" onclick="closeAll()">✕</button></div>
+<p><span class="tag" data-i="demoTag2"></span></p>
+<div id="cartItems" style="flex:1;overflow-y:auto"></div>
+<div id="cartTotals"></div>
+<button class="btn btn-p" style="width:100%;margin-top:14px" onclick="openCheckout()" data-i="checkout"></button>
+</aside>
+
+<div class="modal" id="authModal"><div class="modal-card"><button class="x" onclick="closeAll()">✕</button>
+<h3 class="serif" style="font-size:28px;margin-top:0" id="authTitle"></h3>
+<p><span class="tag" data-i="authDemo"></span></p>
+<div class="tabs"><button id="tabIn" onclick="setAuthMode('in')"></button><button id="tabUp" onclick="setAuthMode('up')"></button></div>
+<form id="authForm">
+<div id="nameWrap"><label class="lab" data-i="nameLab"></label><input class="inp" id="authName" autocomplete="name"></div>
+<label class="lab">Email</label><input class="inp" id="authEmail" type="email" required autocomplete="email">
+<label class="lab" data-i="passLab"></label><input class="inp" id="authPass" type="password" required minlength="6" autocomplete="current-password">
+<p class="err" id="authErr"></p>
+<button class="btn btn-p" style="width:100%" id="authSubmit"></button>
+</form></div></div>
+
+<div class="modal" id="accountModal"><div class="modal-card"><button class="x" onclick="closeAll()">✕</button>
+<h3 class="serif" style="font-size:28px;margin-top:0" data-i="accountH"></h3><div id="accountBody"></div>
+<button class="btn btn-o" style="width:100%;margin-top:16px" onclick="signOut()" data-i="signOut"></button>
+</div></div>
+
+<div class="modal" id="checkoutModal"><div class="modal-card"><button class="x" onclick="closeAll()">✕</button>
+<h3 class="serif" style="font-size:28px;margin-top:0" data-i="checkoutH"></h3>
+<p><span class="tag" data-i="checkoutDemo"></span></p>
+<div id="checkoutBody"></div>
+<form id="payForm">
+<label class="lab" data-i="cardLab"></label><input class="inp" id="cardNum" inputmode="numeric" placeholder="4242 4242 4242 4242" required>
+<div class="grid2" style="gap:12px"><div><label class="lab" data-i="expLab"></label><input class="inp" placeholder="12/28" required></div>
+<div><label class="lab">CVC</label><input class="inp" placeholder="123" required></div></div>
+<p class="err" id="payErr"></p>
+<button class="btn btn-p" style="width:100%" id="payBtn"></button>
+</form>
+<div id="orderDone"></div>
+</div></div>
+
+<div class="modal" id="viewModal"><div class="modal-card"><button class="x" onclick="closeAll()">✕</button>
+<h3 class="serif" style="font-size:27px;margin-top:0" id="viewTitle"></h3><div id="viewBody"></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
 <script>
-const API_URL = "https://mela-modeline-api.onrender.com";
-let currentMode = 'login';
-let currentUser = null;
-let cart = [];
-let lastGeneratedDesign = null;
-
-function openModal(mode) {
-  currentMode = mode;
-  document.getElementById('authModal').style.display = 'flex';
-  document.getElementById('modalTitle').innerText = mode === 'login' ? 'Connexion' : 'Inscription';
-  document.getElementById('nameGroup').style.display = mode === 'signup' ? 'block' : 'none';
-  document.getElementById('authSubmitBtn').innerText = mode === 'login' ? 'Se connecter' : "S'inscrire";
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get("mm_lang",(navigator.language||"en").startsWith("fr")?"fr":"en");
+let currency=store.get("mm_cur","EUR");
+const RATES={EUR:1,USD:1.08,GBP:0.85},SYM={EUR:"€",USD:"$",GBP:"£"};
+const money=eur=>{const v=eur*RATES[currency];return currency==="EUR"?v.toFixed(2).replace(".",",")+" €":SYM[currency]+v.toFixed(2)};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function bump(k){const s=store.get("mm_stats",{designs:0,carts:0,orders:0,abandons:0,shares:0});s[k]=(s[k]||0)+1;store.set("mm_stats",s)}
+const I={
+en:{navOffers:"Offers",navDemo:"Demo",navStudio:"AI Studio",navExamples:"Examples",navFaq:"FAQ",eyebrow:"AI Fashion Platform",h1a:"One custom piece or",h1b:"your own fashion brand",lead:"Describe your idea. Mela designs it with AI, shows it in 3D, then Mela Modeline handles fabric suppliers, sewing workshops and delivery to your door, anywhere in the world.",ctaPiece:"Create one piece",ctaBrand:"Launch my brand",ctaDemo:"▶ Watch the demo",demoNote:"Demo version: designs, prices and orders are simulated. No real payment is taken.",fc1:"AI design in seconds",fc1s:"3 concepts, then refine by chat",fc2:"3D preview",fc2s:"Rotate your piece before production",
+typeLines:["A silk dress for a wedding...","A streetwear hoodie with my logo...","My own fashion brand, from zero...","A blazer cut exactly to my size..."],
+marquee:["AI Design","3D Preview","Custom Piece","Brand Launch","On-Demand Production","Global Delivery","Perfect Fit","Zero Stock Waste"],
+demoTag:"Interactive demo",demoH:"See how Mela Modeline works",demoP:"Five steps, from your idea to your door. Press play and watch the journey.",playDemo:"▶ Play the demo journey",
+demoSteps:[["💡","Your idea","Tell Mela: one piece or your own brand."],["🤖","AI design","3 design concepts generated for you."],["👗","3D preview","Rotate it, check the fit, adjust by chat."],["🧵","Production","Fabric, sewing workshop and quality check handled by Mela Modeline."],["🌍","Delivery","Tracked delivery to your door, worldwide."]],
+offersTag:"Two offers",offersH:"Choose your path",offersP:"One unique piece made for you, or a complete fashion brand launched with AI.",demoPriceTag:"Demo price - simulated",
+offer1H:"One custom piece",offer1P:"A garment designed with AI, cut to your measurements, produced on demand and delivered to you.",offer1List:["AI design with 3 concepts","Size help, even if you do not know your size","3D preview before production","Fabric and workshop handled for you"],offer1Delay:"Demo delay: 10 to 15 days (simulated).",
+offer2H:"Your own fashion brand",offer2P:"Name, logo, visual identity and a first collection, designed with AI and produced on demand. No stock, no waste.",offer2List:["Brand name and logo concepts","Visual identity and colour palette","First collection designed with AI","Production and delivery managed end to end"],offer2Delay:"Demo delay: launch plan in 3 to 5 weeks (simulated).",
+feat1H:"AI assistant Mela",feat1P:"One question at a time, in your language. Mela understands your style, your size and your budget.",feat2H:"We handle production",feat2P:"Fabric suppliers, sewing workshops, quality control and delivery companies: Mela Modeline manages everything to the final client.",feat3H:"Worldwide, on demand",feat3P:"For individuals, creators and independent brands everywhere. Produced only when ordered, so nothing is wasted.",
+studioTag:"AI Studio - demo",studioH:"Generate your design",studioP:"Describe your piece. The demo studio instantly draws 3 concepts you can rotate in 3D, share, save and add to the demo cart.",
+promptLab:"Describe your piece",promptPh:"e.g. Pink silk midi dress with puff sleeves for a wedding",typeLab:"Garment type",fabricLab:"Fabric",colorLab:"Colour",sizeLab:"Size",styleLab:"Style",qtyLab:"Quantity",generate:"✦ Generate 3 designs (demo)",
+addCart:"Add to cart (demo)",viewBuy:"View & Buy (demo)",share:"Share Design",view3d:"3D preview",techSheet:"Workshop tech sheet",saveProject:"Save project",
+exTag:"Examples",exH:"Example creations",exP:"These are demo examples created with the studio, shown to illustrate the service. Prices are simulated.",exampleTag:"Example - demo",
+founderRole:"Founder of Mela Modeline",founderTag:"The founder",founderH:"Fashion, reimagined with AI",founderP:"I created Mela Modeline so anyone, anywhere, can wear a piece made only for them, or launch their own fashion brand without stock, without a factory, and without guessing their size. You bring the idea. Mela designs it. We handle fabric, sewing and delivery to your door.",talkAssistant:"Talk to Mela, the AI assistant",
+faqH:"Questions, answered",
+faq:[["Is this a real shop?","This is the demo version of Mela Modeline. Designs, prices, delays and orders are simulated and no real payment is taken. The full service is being prepared."],["How does the AI assistant work?","Mela asks one question at a time: piece or brand, then type, occasion, style, size, fabric, colour, measurements, budget and date. She then proposes 3 designs you can modify with a simple sentence."],["I do not know my size. What can I do?","Tell Mela the brand and size of clothes you already wear, and she estimates your size. You can also give your measurements for a perfect fit."],["Who makes and delivers my piece?","Mela Modeline takes care of fabric suppliers, sewing workshops, quality control and delivery companies, and manages everything through to you, the final client."],["Can Mela copy a famous brand design or logo?","No. Mela creates original designs only and refuses to copy existing brand logos or models. Your piece and your brand stay uniquely yours."]],
+footP:"AI fashion platform: one custom piece or your own fashion brand, designed with AI, previewed in 3D, produced on demand and delivered worldwide.",footPlatform:"Platform",footLegal:"Legal",legalNotice:"Legal notice",terms:"Terms of sale",privacy:"Privacy",returns:"Returns",footDemo:"Demo version: no real payment is taken.",footStatus:"Demo online - simulated orders",
+chatFab:"✦ Chat with Mela",chatSub:"AI fashion assistant - demo",chatPh:"Write your answer...",
+cartH:"Your cart",demoTag2:"Demo cart - simulated",checkout:"Checkout (demo)",cartEmpty:"Your cart is empty. Create a piece with Mela or in the AI Studio.",subtotal:"Subtotal (demo)",shipping:"Delivery (demo)",tax:"Taxes included (demo)",total:"Total (demo)",remove:"Remove",
+authDemo:"Demo account - saved only in this browser",signIn:"Sign in",signUp:"Sign up",signOut:"Sign out",account:"My account",nameLab:"Full name",passLab:"Password",accountH:"My Mela account",
+checkoutH:"Demo checkout",checkoutDemo:"Simulated payment - no money is taken",cardLab:"Card number (demo)",expLab:"Expiry",payNow:"Pay (demo)",
+types:["Dress","Hoodie","Blazer","Shirt","Skirt","Trousers","Abaya","Suit"],
+fabrics:["Silk","Cotton","Satin","Linen","Denim","Velvet","Crepe","Wool"],
+colors:["Pink","Fuchsia","Black","White","Red","Navy","Gold","Lavender","Emerald","Beige"],
+styles:["Elegant","Minimal","Streetwear","Romantic","Bold","Classic"],
+concept:"Concept",demoPrice:"Demo price",
+toastAdded:"Added to your demo cart ✦",toastSaved:"Project saved in your account ✦",toastShared:"Design link copied ✦",toastWelcome:"Welcome to Mela Modeline ✦",toastBye:"Signed out. See you soon ✦",
+errCopy:"I cannot copy existing brand logos or models. Let us create something original that is truly yours.",
+errGen:"Please describe your piece first, then generate.",genLoading:"Mela is designing your piece...",
+view3dH:"3D preview (demo)",rotateHint:"Drag the slider or the piece to rotate it. Simulated 3D preview on a mannequin.",
+techH:"Workshop tech sheet (demo)",techNote:"This sheet would be sent to the sewing workshop. Demo document.",
+orderOk:"Demo order confirmed ✦",orderNum:"Demo order number",trackH:"Delivery tracking (demo)",
+trackSteps:["Order received (demo)","Fabric reserved with supplier","Sewing in workshop","Quality check","Shipped with delivery partner","Delivered to your door"],
+human:"Talk to a human",humanMsg:"Of course. A human from Mela Modeline would take over here. In this demo, you can write to contact@melamodeline.com and we will reply.",
+myProjects:"My saved projects",myOrders:"My demo orders",myStats:"My demo activity",noProjects:"No saved project yet.",noOrders:"No demo order yet.",
+statsLabels:{designs:"Designs created",carts:"Cart adds",orders:"Demo orders",abandons:"Checkout abandons",shares:"Shares"}},
+fr:{navOffers:"Offres",navDemo:"Démo",navStudio:"Studio IA",navExamples:"Exemples",navFaq:"FAQ",eyebrow:"Plateforme mode IA",h1a:"Une pièce sur mesure ou",h1b:"votre propre marque de mode",lead:"Décrivez votre idée. Mela la dessine avec l'IA, la montre en 3D, puis Mela Modeline s'occupe des fournisseurs de tissu, des ateliers de couture et de la livraison chez vous, partout dans le monde.",ctaPiece:"Créer une pièce",ctaBrand:"Lancer ma marque",ctaDemo:"▶ Voir la démo",demoNote:"Version démo : designs, prix et commandes sont simulés. Aucun paiement réel n'est encaissé.",fc1:"Design IA en quelques secondes",fc1s:"3 concepts, puis ajustez par chat",fc2:"Aperçu 3D",fc2s:"Faites tourner votre pièce avant production",
+typeLines:["Une robe en soie pour un mariage...","Un hoodie streetwear avec mon logo...","Ma propre marque de mode, de zéro...","Un blazer coupé exactement à ma taille..."],
+marquee:["Design IA","Aperçu 3D","Pièce sur mesure","Lancement de marque","Production à la demande","Livraison mondiale","Coupe parfaite","Zéro stock gaspillé"],
+demoTag:"Démo interactive",demoH:"Découvrez comment Mela Modeline fonctionne",demoP:"Cinq étapes, de votre idée jusqu'à votre porte. Appuyez sur lecture et regardez le parcours.",playDemo:"▶ Lancer le parcours démo",
+demoSteps:[["💡","Votre idée","Dites à Mela : une pièce ou votre propre marque."],["🤖","Design IA","3 concepts de design générés pour vous."],["👗","Aperçu 3D","Faites-le tourner, vérifiez la coupe, ajustez par chat."],["🧵","Production","Tissu, atelier de couture et contrôle qualité gérés par Mela Modeline."],["🌍","Livraison","Livraison suivie jusqu'à votre porte, dans le monde entier."]],
+offersTag:"Deux offres",offersH:"Choisissez votre parcours",offersP:"Une pièce unique faite pour vous, ou une marque de mode complète lancée avec l'IA.",demoPriceTag:"Prix démo - simulé",
+offer1H:"Une pièce sur mesure",offer1P:"Un vêtement dessiné avec l'IA, coupé à vos mesures, produit à la demande et livré chez vous.",offer1List:["Design IA avec 3 concepts","Aide pour la taille, même si vous ne la connaissez pas","Aperçu 3D avant production","Tissu et atelier gérés pour vous"],offer1Delay:"Délai démo : 10 à 15 jours (simulé).",
+offer2H:"Votre propre marque de mode",offer2P:"Nom, logo, identité visuelle et première collection, dessinés avec l'IA et produits à la demande. Sans stock, sans gaspillage.",offer2List:["Concepts de nom et de logo","Identité visuelle et palette de couleurs","Première collection dessinée avec l'IA","Production et livraison gérées de bout en bout"],offer2Delay:"Délai démo : plan de lancement en 3 à 5 semaines (simulé).",
+feat1H:"Assistante IA Mela",feat1P:"Une question à la fois, dans votre langue. Mela comprend votre style, votre taille et votre budget.",feat2H:"Nous gérons la production",feat2P:"Fournisseurs de tissu, ateliers de couture, contrôle qualité et entreprises de livraison : Mela Modeline s'occupe de tout jusqu'au client final.",feat3H:"Partout, à la demande",feat3P:"Pour particuliers, créateurs et marques indépendantes dans le monde entier. Produit seulement à la commande, rien n'est gaspillé.",
+studioTag:"Studio IA - démo",studioH:"Générez votre design",studioP:"Décrivez votre pièce. Le studio démo dessine instantanément 3 concepts que vous pouvez faire tourner en 3D, partager, sauvegarder et ajouter au panier démo.",
+promptLab:"Décrivez votre pièce",promptPh:"ex. Robe midi en soie rose avec manches bouffantes pour un mariage",typeLab:"Type de vêtement",fabricLab:"Tissu",colorLab:"Couleur",sizeLab:"Taille",styleLab:"Style",qtyLab:"Quantité",generate:"✦ Générer 3 designs (démo)",
+addCart:"Ajouter au panier (démo)",viewBuy:"Voir et acheter (démo)",share:"Partager le design",view3d:"Aperçu 3D",techSheet:"Fiche technique atelier",saveProject:"Sauvegarder le projet",
+exTag:"Exemples",exH:"Créations exemples",exP:"Ce sont des exemples démo créés avec le studio, montrés pour illustrer le service. Les prix sont simulés.",exampleTag:"Exemple - démo",
+founderRole:"Fondatrice de Mela Modeline",founderTag:"La fondatrice",founderH:"La mode, réinventée avec l'IA",founderP:"J'ai créé Mela Modeline pour que chacune, partout, puisse porter une pièce faite uniquement pour elle, ou lancer sa propre marque de mode sans stock, sans usine, et sans deviner sa taille. Vous apportez l'idée. Mela la dessine. Nous nous occupons du tissu, de la couture et de la livraison jusqu'à votre porte.",talkAssistant:"Parler à Mela, l'assistante IA",
+faqH:"Vos questions, nos réponses",
+faq:[["Est-ce une vraie boutique ?","Ceci est la version démo de Mela Modeline. Designs, prix, délais et commandes sont simulés et aucun paiement réel n'est encaissé. Le service complet est en préparation."],["Comment fonctionne l'assistante IA ?","Mela pose une question à la fois : pièce ou marque, puis type, occasion, style, taille, tissu, couleur, mesures, budget et date. Elle propose ensuite 3 designs que vous pouvez modifier avec une simple phrase."],["Je ne connais pas ma taille. Que faire ?","Dites à Mela la marque et la taille des vêtements que vous portez déjà, et elle estime votre taille. Vous pouvez aussi donner vos mesures pour une coupe parfaite."],["Qui fabrique et livre ma pièce ?","Mela Modeline s'occupe des fournisseurs de tissu, des ateliers de couture, du contrôle qualité et des entreprises de livraison, et gère tout jusqu'à vous, le client final."],["Mela peut-elle copier le design ou le logo d'une grande marque ?","Non. Mela crée uniquement des designs originaux et refuse de copier les logos ou modèles de marques existantes. Votre pièce et votre marque restent uniquement les vôtres."]],
+footP:"Plateforme mode IA : une pièce sur mesure ou votre propre marque de mode, dessinée avec l'IA, vue en 3D, produite à la demande et livrée dans le monde entier.",footPlatform:"Plateforme",footLegal:"Légal",legalNotice:"Mentions légales",terms:"CGV",privacy:"Confidentialité",returns:"Retours",footDemo:"Version démo : aucun paiement réel n'est encaissé.",footStatus:"Démo en ligne - commandes simulées",
+chatFab:"✦ Discuter avec Mela",chatSub:"Assistante mode IA - démo",chatPh:"Écrivez votre réponse...",
+cartH:"Votre panier",demoTag2:"Panier démo - simulé",checkout:"Passer la commande (démo)",cartEmpty:"Votre panier est vide. Créez une pièce avec Mela ou dans le Studio IA.",subtotal:"Sous-total (démo)",shipping:"Livraison (démo)",tax:"Taxes incluses (démo)",total:"Total (démo)",remove:"Retirer",
+authDemo:"Compte démo - sauvegardé uniquement dans ce navigateur",signIn:"Connexion",signUp:"Inscription",signOut:"Déconnexion",account:"Mon compte",nameLab:"Nom complet",passLab:"Mot de passe",accountH:"Mon compte Mela",
+checkoutH:"Commande démo",checkoutDemo:"Paiement simulé - aucun argent n'est encaissé",cardLab:"Numéro de carte (démo)",expLab:"Expiration",payNow:"Payer (démo)",
+types:["Robe","Hoodie","Blazer","Chemise","Jupe","Pantalon","Abaya","Costume"],
+fabrics:["Soie","Coton","Satin","Lin","Denim","Velours","Crêpe","Laine"],
+colors:["Rose","Fuchsia","Noir","Blanc","Rouge","Bleu marine","Doré","Lavande","Émeraude","Beige"],
+styles:["Élégant","Minimal","Streetwear","Romantique","Audacieux","Classique"],
+concept:"Concept",demoPrice:"Prix démo",
+toastAdded:"Ajouté à votre panier démo ✦",toastSaved:"Projet sauvegardé dans votre compte ✦",toastShared:"Lien du design copié ✦",toastWelcome:"Bienvenue sur Mela Modeline ✦",toastBye:"Déconnectée. À très vite ✦",
+errCopy:"Je ne peux pas copier les logos ou modèles de marques existantes. Créons quelque chose d'original, vraiment à vous.",
+errGen:"Décrivez d'abord votre pièce, puis générez.",genLoading:"Mela dessine votre pièce...",
+view3dH:"Aperçu 3D (démo)",rotateHint:"Faites glisser le curseur ou la pièce pour la faire tourner. Aperçu 3D simulé sur mannequin.",
+techH:"Fiche technique atelier (démo)",techNote:"Cette fiche serait envoyée à l'atelier de couture. Document démo.",
+orderOk:"Commande démo confirmée ✦",orderNum:"Numéro de commande démo",trackH:"Suivi de livraison (démo)",
+trackSteps:["Commande reçue (démo)","Tissu réservé chez le fournisseur","Couture en atelier","Contrôle qualité","Expédié avec le partenaire livraison","Livré à votre porte"],
+human:"Parler à un humain",humanMsg:"Bien sûr. Un humain de Mela Modeline prendrait le relais ici. Dans cette démo, écrivez à contact@melamodeline.com et nous vous répondrons.",
+myProjects:"Mes projets sauvegardés",myOrders:"Mes commandes démo",myStats:"Mon activité démo",noProjects:"Aucun projet sauvegardé pour le moment.",noOrders:"Aucune commande démo pour le moment.",
+statsLabels:{designs:"Designs créés",carts:"Ajouts panier",orders:"Commandes démo",abandons:"Abandons de commande",shares:"Partages"}}
+};
+const t=()=>I[lang];
+const COLOR_HEX={Pink:"#f9a8c9",Rose:"#f9a8c9",Fuchsia:"#e60073",Black:"#2b2b30",Noir:"#2b2b30",White:"#f6f1ea",Blanc:"#f6f1ea",Red:"#c8102e",Rouge:"#c8102e",Navy:"#1e3a5f","Bleu marine":"#1e3a5f",Gold:"#c9a24b","Doré":"#c9a24b",Lavender:"#b7a6e3",Lavande:"#b7a6e3",Emerald:"#0f766e","Émeraude":"#0f766e",Beige:"#d9c3a5"};
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;r=Math.min(255,Math.max(0,Math.round(r*f)));g=Math.min(255,Math.max(0,Math.round(g*f)));b=Math.min(255,Math.max(0,Math.round(b*f)));return"#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
+let uid=0;
+function garmentSVG(d,big){
+ const base=COLOR_HEX[d.color]||"#e60073",dark=shade(base,.72),light=shade(base,1.35),id="g"+(++uid);
+ const sleeve=d.sleeve||"normal",sl=sleeve==="long"?118:sleeve==="short"?52:86;
+ const pat=d.variant===1?`<circle cx="90" cy="120" r="5" fill="rgba(255,255,255,.55)"/><circle cx="125" cy="160" r="5" fill="rgba(255,255,255,.55)"/><circle cx="105" cy="205" r="5" fill="rgba(255,255,255,.55)"/><circle cx="140" cy="105" r="4" fill="rgba(255,255,255,.5)"/>`:d.variant===2?`<path d="M55 150 Q110 132 165 150" stroke="rgba(255,255,255,.65)" stroke-width="5" fill="none"/><path d="M52 185 Q110 167 168 185" stroke="rgba(255,255,255,.45)" stroke-width="5" fill="none"/>`:"";
+ const belt=d.belt?`<rect x="72" y="138" width="76" height="11" rx="5" fill="#c9a24b"/><circle cx="110" cy="143" r="8" fill="none" stroke="#fff3d6" stroke-width="3"/>`:"";
+ const type=(d.type||"").toLowerCase();let body="";
+ if(/hoodie/.test(type))body=`<path d="M78 38 Q110 12 142 38 L150 78 L172 ${78+sl} L146 ${92+sl} L142 240 L78 240 L74 ${92+sl} L48 ${78+sl} L70 78 Z" fill="url(#${id})"/><path d="M84 42 Q110 24 136 42 Q128 66 110 66 Q92 66 84 42Z" fill="${dark}"/><rect x="88" y="196" width="44" height="34" rx="8" fill="${dark}" opacity=".55"/>`;
+ else if(/blazer|suit|costume/.test(type))body=`<path d="M72 34 L110 58 L148 34 L168 ${60+sl} L144 ${74+sl} L140 244 L80 244 L76 ${74+sl} L52 ${60+sl} Z" fill="url(#${id})"/><path d="M88 36 L110 92 L132 36 L118 34 L110 52 L102 34Z" fill="#fff"/><path d="M88 36 L110 92 L96 150 L80 60Z" fill="${dark}"/><path d="M132 36 L110 92 L124 150 L140 60Z" fill="${dark}"/><circle cx="110" cy="168" r="4" fill="#c9a24b"/><circle cx="110" cy="192" r="4" fill="#c9a24b"/>`;
+ else if(/shirt|chemise/.test(type))body=`<path d="M76 36 L144 36 L170 ${62+sl} L146 ${78+sl} L142 238 L78 238 L74 ${78+sl} L50 ${62+sl} Z" fill="url(#${id})"/><path d="M96 36 L110 56 L124 36 L110 44Z" fill="${dark}"/><line x1="110" y1="58" x2="110" y2="238" stroke="${dark}" stroke-width="3"/>${[84,112,140,168,196].map(y=>`<circle cx="110" cy="${y}" r="3.4" fill="#fff"/>`).join("")}`;
+ else if(/skirt|jupe/.test(type))body=`<rect x="76" y="52" width="68" height="20" rx="7" fill="${dark}"/><path d="M76 72 L144 72 L176 244 Q110 262 44 244 Z" fill="url(#${id})"/><path d="M92 76 L82 248 M110 76 L110 254 M128 76 L138 248" stroke="${dark}" stroke-width="3" opacity=".5" fill="none"/>`;
+ else if(/trousers|pantalon/.test(type))body=`<rect x="72" y="40" width="76" height="24" rx="7" fill="${dark}"/><path d="M72 64 L148 64 L156 248 L118 248 L110 128 L102 248 L64 248 Z" fill="url(#${id})"/><line x1="90" y1="76" x2="86" y2="240" stroke="${dark}" stroke-width="3" opacity=".5"/><line x1="130" y1="76" x2="134" y2="240" stroke="${dark}" stroke-width="3" opacity=".5"/>`;
+ else if(/abaya/.test(type))body=`<path d="M88 30 Q110 44 132 30 L158 ${70+sl} L136 ${86+sl} L150 250 L70 250 L84 ${86+sl} L62 ${70+sl} Z" fill="url(#${id})"/><path d="M110 48 L110 250" stroke="#c9a24b" stroke-width="4"/><path d="M84 120 Q110 136 136 120" stroke="#c9a24b" stroke-width="3" fill="none"/>`;
+ else body=`<path d="M84 30 Q110 52 136 30 L162 ${58+sl} L138 ${72+sl} L128 128 L168 248 Q110 266 52 248 L92 128 L82 ${72+sl} L58 ${58+sl} Z" fill="url(#${id})"/><path d="M92 128 Q110 140 128 128 L132 146 Q110 158 88 146Z" fill="${dark}" opacity=".65"/>`;
+ return `<svg viewBox="0 0 220 275" role="img" aria-label="${esc(d.name||d.type||"design")}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light}"/><stop offset=".55" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs><ellipse cx="110" cy="262" rx="62" ry="8" fill="rgba(143,0,71,.14)"/>${body}${pat}${belt}<path d="M60 250 Q110 232 160 250" stroke="#e60073" stroke-width="2.5" fill="none" opacity=".45"/></svg>`;
 }
-
-function closeModal() {
-  document.getElementById('authModal').style.display = 'none';
-}
-
-function toggleCart() {
-  const drawer = document.getElementById('cartDrawer');
-  drawer.classList.toggle('open');
-}
-
-function addToCart(name, price, details = '') {
-  cart.push({ name, price, details });
-  updateCartUI();
-  toggleCart();
-}
-
-function addGeneratedToCart() {
-  if (lastGeneratedDesign) {
-    cart.push(lastGeneratedDesign);
-    updateCartUI();
-    toggleCart();
-  }
-}
-
-function updateCartUI() {
-  document.getElementById('cartCount').innerText = cart.length;
-  const listEl = document.getElementById('cartItemsList');
-  const totalEl = document.getElementById('cartTotalPrice');
-  
-  if (cart.length === 0) {
-    listEl.innerHTML = '<p style="color:var(--muted); text-align:center; margin-top:40px;">Votre panier est vide.</p>';
-    totalEl.innerText = '0.00 €';
-    return;
-  }
-  
-  let html = '';
-  let total = 0;
-  cart.forEach((item, index) => {
-    total += item.price;
-    html += `
-      <div class="cart-item">
-        <div>
-          <strong>${item.name}</strong><br>
-          <small style="color:var(--muted);">${item.details || ''}</small>
-        </div>
-        <div style="text-align:right;">
-          <span>${item.price} €</span><br>
-          <button onclick="removeFromCart(${index})" style="background:none; border:none; color:red; font-size:12px; cursor:pointer;">Supprimer</button>
-        </div>
-      </div>
-    `;
-  });
-  listEl.innerHTML = html;
-  totalEl.innerText = total + ' €';
-}
-
-function removeFromCart(index) {
-  cart.splice(index, 1);
-  updateCartUI();
-}
-
-function checkout() {
-  if (cart.length === 0) {
-    alert('Votre panier est vide.');
-    return;
-  }
-  alert('Redirection vers la passerelle de paiement sécurisée...');
-  cart = [];
-  updateCartUI();
-  toggleCart();
-}
-
-function updateAuthUI() {
-  const authActions = document.getElementById('authActions');
-  const userProfileDisplay = document.getElementById('userProfileDisplay');
-  const userNameBadge = document.getElementById('userNameBadge');
-
-  if (currentUser) {
-    authActions.style.display = 'none';
-    userProfileDisplay.style.display = 'flex';
-    userNameBadge.innerText = `👋 ${currentUser.name || currentUser.email}`;
-  } else {
-    authActions.style.display = 'flex';
-    userProfileDisplay.style.display = 'none';
-  }
-}
-
-function logout() {
-  currentUser = null;
-  updateAuthUI();
-  alert('Vous êtes déconnecté.');
-}
-
-// Authentification fluide sans bloquer
-document.getElementById('authForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const email = document.getElementById('authEmail').value;
-  const password = document.getElementById('authPassword').value;
-  const name = document.getElementById('authName').value;
-
-  const endpoint = currentMode === 'login' ? '/api/login' : '/api/signup';
-  const bodyData = currentMode === 'login' ? { email, password } : { email, password, name };
-
-  try {
-    const res = await fetch(`${API_URL}${endpoint}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(bodyData)
-    });
-    const data = await res.json();
-    if (data.success) {
-      currentUser = data.user;
-      updateAuthUI();
-      closeModal();
-      alert(`Bienvenue sur Mela Modeline, ${currentUser.name || currentUser.email} !`);
-    } else {
-      alert('Erreur : ' + (data.error || 'Identifiants invalides'));
-    }
-  } catch (err) {
-    console.error(err);
-    alert('Impossible de contacter le serveur Render.');
-  }
-});
-
-// Génération de design IA & 3D Studio
-document.getElementById('generateForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  
-  const prompt = document.getElementById('promptInput').value;
-  const fabric = document.getElementById('fabricSelect').value;
-  const size = document.getElementById('sizeSelect').value;
-  const color = document.getElementById('colorSelect').value;
-  
-  const loadingText = document.getElementById('loadingText');
-  const resultImage = document.getElementById('resultImage');
-  const view3dBadge = document.getElementById('view3dBadge');
-  const addToCartBtn = document.getElementById('addToCartBtn');
-  const submitBtn = document.getElementById('submitBtn');
-  
-  loadingText.style.display = 'block';
-  resultImage.style.display = 'none';
-  view3dBadge.style.display = 'none';
-  addToCartBtn.style.display = 'none';
-  submitBtn.disabled = true;
-
-  try {
-    const response = await fetch(`${API_URL}/api/generate`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ 
-        prompt: `${prompt}, Color: ${color}, Size: ${size}`, 
-        fabric, 
-        userId: currentUser ? currentUser.id : 1 
-      })
-    });
-    
-    const data = await response.json();
-    if (data.success && data.design) {
-      resultImage.src = data.design.image_url;
-      resultImage.style.display = 'block';
-      view3dBadge.style.display = 'inline-block';
-      
-      lastGeneratedDesign = {
-        name: `Design 3D : ${prompt.substring(0, 18)}...`,
-        price: 85,
-        details: `${fabric} | ${size} | ${color}`
-      };
-      addToCartBtn.style.display = 'inline-flex';
-    } else {
-      alert('Erreur lors de la génération.');
-    }
-  } catch (err) {
-    console.error(err);
-    alert('Impossible de contacter le serveur Render.');
-  } finally {
-    loadingText.style.display = 'none';
-    submitBtn.disabled = false;
-  }
-});
+function priceFor(d){const base=/brand|marque/i.test(d.kind||"")?490:/blazer|suit|costume|abaya/i.test(d.type||"")?129:/dress|robe/i.test(d.type||"")?119:/hoodie/i.test(d.type||"")?79:89;const fab=/silk|soie|satin|velvet|velours/i.test(d.fabric||"")?30:0;return base+fab+(d.variant||0)*10}
+function makeDesigns(spec){return[0,1,2].map(v=>{const d={...spec,variant:v,id:"d"+Date.now()+"-"+v,name:(spec.type||"Design")+" - "+t().concept+" "+(v+1)};d.price=priceFor(d);return d})}
+let selectedDesign=null,currentDesigns=[];
+function designCard(d,onclick){return `<div class="design ${selectedDesign&&selectedDesign.id===d.id?"sel":""}" onclick="${onclick}">${garmentSVG(d)}<h4>${esc(d.name)}</h4><p>${esc(d.fabric||"")} · ${esc(d.color||"")} · ${esc(d.size||"M")}</p><p><b>${t().demoPrice}: ${money(d.price)}</b></p></div>`}
+function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("on");setTimeout(()=>el.classList.remove("on"),2600)}
 </script>
-
+<script>
+function fillSelect(id,arr){$(id).innerHTML=arr.map(x=>`<option>${esc(x)}</option>`).join("")}
+function renderStatic(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(t()[k])el.textContent=t()[k]});
+ document.querySelectorAll("[data-price]").forEach(el=>el.textContent=money(+el.dataset.price));
+ $("offer1List").innerHTML=t().offer1List.map(x=>`<li>${esc(x)}</li>`).join("");
+ $("offer2List").innerHTML=t().offer2List.map(x=>`<li>${esc(x)}</li>`).join("");
+ $("marquee").innerHTML=[...t().marquee,...t().marquee].map(x=>`<span>✦ ${esc(x)}</span>`).join("");
+ $("demoSteps").innerHTML=t().demoSteps.map((s,i)=>`<div class="step" id="dstep${i}"><b>${s[0]}</b><h3 style="font-family:Manrope;margin:0 0 6px">${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join("");
+ $("faqList").innerHTML=t().faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+ fillSelect("gType",t().types);fillSelect("gFabric",t().fabrics);fillSelect("gColor",t().colors);fillSelect("gStyle",t().styles);
+ $("prompt").placeholder=t().promptPh;$("chatFab").textContent=t().chatFab;$("chatInput").placeholder=t().chatPh;
+ renderExamples();renderAuth();renderCart();
+}
+const EXAMPLES=[{type:"Dress",fabric:"Silk",color:"Pink",size:"M",variant:1,sleeve:"normal",belt:true},{type:"Hoodie",fabric:"Cotton",color:"Black",size:"L",variant:2,sleeve:"long"},{type:"Blazer",fabric:"Wool",color:"Navy",size:"M",variant:0,sleeve:"long"}];
+function exName(e,i){const names={en:["Silk evening dress","Streetwear hoodie","Tailored blazer"],fr:["Robe de soirée en soie","Hoodie streetwear","Blazer sur mesure"]};return names[lang][i]}
+function renderExamples(){
+ $("exampleGrid").innerHTML=EXAMPLES.map((e,i)=>{const d={...e,type:t().types[["Dress","Hoodie","Blazer"].indexOf(e.type)],fabric:t().fabrics[["Silk","Cotton","Wool"].indexOf(e.fabric)]||e.fabric,color:t().colors[["Pink","Black","Navy"].indexOf(e.color)]||e.color,name:exName(e,i)};d.price=priceFor({...d,type:e.type,fabric:e.fabric});
+ return `<article class="card example reveal in"><div class="art" style="background:linear-gradient(150deg,#ffeef6,#fff)">${garmentSVG(d)}</div><div class="body"><span class="tag">${t().exampleTag}</span><h3>${esc(d.name)}</h3><p>${esc(d.fabric)} · ${esc(d.color)} · ${esc(d.size)}</p><p><b>${t().demoPrice}: ${money(d.price)}</b></p><button class="btn btn-p btn-s" onclick="exampleBuy(${i})">${t().viewBuy}</button> <button class="btn btn-o btn-s" onclick="example3d(${i})">${t().view3d}</button></div></article>`}).join("");
+}
+function exampleDesign(i){const e=EXAMPLES[i];const d={...e,id:"ex"+i,name:exName(e,i)};d.price=priceFor(d);return d}
+function exampleBuy(i){addToCart(exampleDesign(i));openDrawer()}
+function example3d(i){open3D(exampleDesign(i))}
+/* typing */
+let typeTimer=null;
+function startTyping(){clearInterval(typeTimer);const el=$("typeTxt");
+ let c=0,l=0,d=false;typeTimer=setInterval(()=>{const line=t().typeLines[l%t().typeLines.length];el.textContent=line.slice(0,c);
+  if(!d){c++;if(c>line.length+16)d=true}else{c-=2;if(c<=0){c=0;d=false;l++}}},65);}
+/* particles */
+(function(){const cv=$("particles"),ctx=cv.getContext("2d");let W,H,ps=[];
+ function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}size();addEventListener("resize",size);
+ for(let i=0;i<55;i++)ps.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,s:.0004+Math.random()*.0012,o:Math.random()*6.28});
+ (function loop(ts){ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.y-=p.s;if(p.y<0)p.y=1;const x=p.x*W+Math.sin(ts/1400+p.o)*16;ctx.beginPath();ctx.arc(x,p.y*H,p.r,0,6.29);ctx.fillStyle="rgba(230,0,115,.35)";ctx.fill()});requestAnimationFrame(loop)})(0);})();
+/* reveal + demo play */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+let demoTimer=null;
+$("playDemo").onclick=()=>{let i=0;clearInterval(demoTimer);document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));
+ const tick=()=>{document.querySelectorAll(".step").forEach(s=>s.classList.remove("active"));if(i<5){$("dstep"+i).classList.add("active");i++}else clearInterval(demoTimer)};
+ tick();demoTimer=setInterval(tick,1300);};
+/* auth (demo, local) */
+let authMode="in";
+const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return"h"+h};
+const session=()=>store.get("mm_session",null);
+function renderAuth(){const u=session();
+ $("authArea").innerHTML=u?`<button class="btn btn-o btn-s" onclick="openAccount()">👋 ${esc(u.name.split(" ")[0])}</button> <button class="btn btn-o btn-s" onclick="signOut()">${t().signOut}</button>`
+ :`<button class="btn btn-o btn-s" onclick="openAuth('in')">${t().signIn}</button> <button class="btn btn-p btn-s" onclick="openAuth('up')">${t().signUp}</button>`;
+}
+function openAuth(mode){setAuthMode(mode);showModal("authModal")}
+function setAuthMode(mode){authMode=mode;$("tabIn").textContent=t().signIn;$("tabUp").textContent=t().signUp;
+ $("tabIn").classList.toggle("on",mode==="in");$("tabUp").classList.toggle("on",mode==="up");
+ $("nameWrap").style.display=mode==="up"?"block":"none";$("authTitle").textContent=mode==="in"?t().signIn:t().signUp;
+ $("authSubmit").textContent=mode==="in"?t().signIn:t().signUp;$("authErr").textContent="";}
+$("authForm").onsubmit=e=>{e.preventDefault();const email=$("authEmail").value.trim().toLowerCase(),pass=$("authPass").value,name=$("authName").value.trim();
+ const users=store.get("mm_users",{});
+ if(authMode==="up"){if(users[email]){$("authErr").textContent=lang==="fr"?"Un compte démo existe déjà avec cet email. Connectez-vous.":"A demo account already exists with this email. Please sign in.";return}
+  users[email]={name:name||email.split("@")[0],pass:hash(pass)};store.set("mm_users",users);store.set("mm_session",{email,name:users[email].name});}
+ else{const u=users[email];if(!u||u.pass!==hash(pass)){$("authErr").textContent=lang==="fr"?"Email ou mot de passe incorrect, ou créez un compte démo.":"Wrong email or password, or create a demo account.";return}
+  store.set("mm_session",{email,name:u.name});}
+ closeAll();renderAuth();toast(t().toastWelcome);};
+function signOut(){store.set("mm_session",null);closeAll();renderAuth();toast(t().toastBye)}
+function openAccount(){const u=session();if(!u)return openAuth("in");
+ const projects=store.get("mm_projects",[]),orders=store.get("mm_orders",[]),stats=store.get("mm_stats",{designs:0,carts:0,orders:0,abandons:0,shares:0});
+ $("accountBody").innerHTML=`<p><b>${esc(u.name)}</b><br><span style="color:var(--muted)">${esc(u.email)}</span></p>
+ <h4>${t().myProjects}</h4>${projects.length?projects.map(p=>`<div class="row"><span>${esc(p.name)} · ${esc(p.fabric||"")} · ${esc(p.color||"")}</span><b>${money(p.price||0)}</b></div>`).join(""):`<p style="color:var(--muted)">${t().noProjects}</p>`}
+ <h4>${t().myOrders}</h4>${orders.length?orders.map(o=>`<div class="row"><span>${esc(o.num)}</span><b>${money(o.total)}</b></div>`).join(""):`<p style="color:var(--muted)">${t().noOrders}</p>`}
+ <h4>${t().myStats}</h4>${Object.keys(t().statsLabels).map(k=>`<div class="row"><span>${t().statsLabels[k]}</span><b>${stats[k]||0}</b></div>`).join("")}`;
+ showModal("accountModal");}
+/* cart + checkout */
+let cart=store.get("mm_cart",[]);
+function saveCart(){store.set("mm_cart",cart)}
+function addToCart(d,qty){if(!d)return;cart.push({...d,qty:qty||d.qty||1});saveCart();bump("carts");renderCart();toast(t().toastAdded)}
+function cartTotals(){const sub=cart.reduce((s,i)=>s+i.price*(i.qty||1),0);const ship=cart.length?9:0;return{sub,ship,total:sub+ship}}
+function renderCart(){$("cartCount").textContent=cart.reduce((s,i)=>s+(i.qty||1),0);
+ $("cartItems").innerHTML=cart.length?cart.map((i,x)=>`<div class="cart-item"><div><b>${esc(i.name)}</b><br><small style="color:var(--muted)">${esc(i.fabric||"")} · ${esc(i.color||"")} · ${esc(i.size||"")} · x${i.qty||1}</small><br><button onclick="removeItem(${x})" style="border:0;background:none;color:#b00020;font-weight:700;padding:0">${t().remove}</button></div><b>${money(i.price*(i.qty||1))}</b></div>`).join(""):`<p style="color:var(--muted)">${t().cartEmpty}</p>`;
+ const tt=cartTotals();
+ $("cartTotals").innerHTML=`<div class="row"><span>${t().subtotal}</span><b>${money(tt.sub)}</b></div><div class="row"><span>${t().shipping}</span><b>${money(tt.ship)}</b></div><div class="row"><span>${t().tax}</span><b>${lang==="fr"?"Incluses":"Included"}</b></div><div class="row total"><span>${t().total}</span><b>${money(tt.total)}</b></div>`;}
+function removeItem(x){cart.splice(x,1);saveCart();renderCart()}
+function openDrawer(){$("drawer").classList.add("open");$("overlay").classList.add("on")}
+$("cartBtn").onclick=openDrawer;
+function showModal(id){closeAll(true);$(id).classList.add("open");$("overlay").classList.add("on")}
+function closeAll(keep){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));$("drawer").classList.remove("open");if(!keep)$("overlay").classList.remove("on")}
+let checkoutOpen=false;
+function openCheckout(){if(!cart.length){toast(t().cartEmpty);return}
+ const tt=cartTotals();checkoutOpen=true;$("orderDone").innerHTML="";$("payForm").style.display="block";$("payErr").textContent="";
+ $("checkoutBody").innerHTML=cart.map(i=>`<div class="row"><span>${esc(i.name)} x${i.qty||1}</span><b>${money(i.price*(i.qty||1))}</b></div>`).join("")
+ +`<div class="row"><span>${t().shipping}</span><b>${money(tt.ship)}</b></div><div class="row"><span>${t().tax}</span><b>${lang==="fr"?"Incluses":"Included"}</b></div><div class="row total"><span>${t().total}</span><b>${money(tt.total)}</b></div>`;
+ $("payBtn").textContent=t().payNow+" - "+money(tt.total);showModal("checkoutModal");}
+$("payForm").onsubmit=e=>{e.preventDefault();const num=$("cardNum").value.replace(/\D/g,"");
+ if(num.length<12){$("payErr").textContent=lang==="fr"?"Numéro de carte démo invalide (12 chiffres minimum).":"Invalid demo card number (12 digits minimum).";return}
+ const tt=cartTotals(),orderNum="MM-DEMO-"+Math.floor(100000+Math.random()*900000);
+ const orders=store.get("mm_orders",[]);orders.unshift({num:orderNum,total:tt.total,items:cart.length,at:Date.now()});store.set("mm_orders",orders);
+ bump("orders");checkoutOpen=false;cart=[];saveCart();renderCart();$("payForm").style.display="none";
+ $("orderDone").innerHTML=`<p class="ok" style="font-size:19px">${t().orderOk}</p><p>${t().orderNum}: <b>${orderNum}</b></p><h4>${t().trackH}</h4><ul class="timeline">${t().trackSteps.map((s,i)=>`<li class="${i===0?"done":""}">${esc(s)}</li>`).join("")}</ul><button class="btn btn-p" style="width:100%" onclick="closeAll()">OK</button>`;};
+addEventListener("beforeunload",()=>{if(checkoutOpen)bump("abandons")});
+/* studio */
+const COPY_WORDS=["nike","adidas","gucci","louis vuitton","chanel","dior","hermes","hermès","zara","prada","balenciaga","versace","puma","new balance","yeezy","supreme"];
+const isCopy=s=>COPY_WORDS.some(w=>String(s||"").toLowerCase().includes(w));
+function parsePrompt(p,spec){const s=p.toLowerCase();
+ const types={dress:0,robe:0,hoodie:1,blazer:2,shirt:3,chemise:3,skirt:4,jupe:4,trousers:5,pantalon:5,abaya:6,suit:7,costume:7};
+ for(const k in types)if(s.includes(k))spec.type=t().types[types[k]];
+ const cols={pink:0,rose:0,fuchsia:1,black:2,noir:2,white:3,blanc:3,red:4,rouge:4,navy:5,gold:6,"doré":6,lavender:7,lavande:7,emerald:8,"émeraude":8,beige:9};
+ for(const k in cols)if(s.includes(k))spec.color=t().colors[cols[k]];
+ const fabs={silk:0,soie:0,cotton:1,coton:1,satin:2,linen:3,lin:3,denim:4,velvet:5,velours:5,crepe:6,"crêpe":6,wool:7,laine:7};
+ for(const k in fabs)if(s.includes(k))spec.fabric=t().fabrics[fabs[k]];
+ if(/long sleeve|manches longues/.test(s))spec.sleeve="long";if(/short sleeve|manches courtes/.test(s))spec.sleeve="short";
+ if(/belt|ceinture/.test(s))spec.belt=true;
+ return spec}
+$("genForm").onsubmit=e=>{e.preventDefault();const prompt=$("prompt").value.trim();
+ if(!prompt){$("genErr").textContent=t().errGen;return}
+ if(isCopy(prompt)){$("genErr").textContent=t().errCopy;return}
+ $("genErr").textContent="";$("genActions").style.display="none";
+ $("genOut").innerHTML=`<div class="shimmer">✦ ${t().genLoading}</div>`;$("genBtn").disabled=true;
+ setTimeout(()=>{try{
+  let spec={type:$("gType").value,fabric:$("gFabric").value,color:$("gColor").value,size:$("gSize").value,style:$("gStyle").value,qty:+$("gQty").value||1,prompt};
+  spec=parsePrompt(prompt,spec);currentDesigns=makeDesigns(spec);selectedDesign=currentDesigns[0];bump("designs");
+  $("genOut").innerHTML=`<div class="designs">${currentDesigns.map((d,i)=>designCard(d,`selectDesign(${i})`)).join("")}</div>`;
+  $("genActions").style.display="flex";
+ }catch(err){$("genOut").innerHTML=`<p class="err">${lang==="fr"?"La génération démo a échoué, réessayez.":"Demo generation failed, please retry."}</p>`}
+ $("genBtn").disabled=false;},1250);};
+function selectDesign(i){selectedDesign=currentDesigns[i];
+ $("genOut").innerHTML=`<div class="designs">${currentDesigns.map((d,x)=>designCard(d,`selectDesign(${x})`)).join("")}</div>`;}
+function addSelectedToCart(buy){if(!selectedDesign)return;addToCart(selectedDesign,selectedDesign.qty||1);if(buy)openCheckout();else openDrawer()}
+async function shareSelected(){if(!selectedDesign)return;bump("shares");
+ const text="Mela Modeline - "+selectedDesign.name+" ("+selectedDesign.fabric+", "+selectedDesign.color+")";
+ try{if(navigator.share){await navigator.share({title:"Mela Modeline",text,url:location.href})}else{await navigator.clipboard.writeText(text+" "+location.href);toast(t().toastShared)}}
+ catch(e){try{await navigator.clipboard.writeText(text+" "+location.href);toast(t().toastShared)}catch(_){toast(text)}}}
+function saveProject(d){if(!d)return;const p=store.get("mm_projects",[]);p.unshift({...d,at:Date.now()});store.set("mm_projects",p);toast(t().toastSaved)}
+function open3D(d){if(!d)return;$("viewTitle").textContent=t().view3dH+" - "+d.name;
+ $("viewBody").innerHTML=`<div class="stage"><div id="mannequin">${garmentSVG(d,true)}</div></div>
+ <input type="range" min="-70" max="70" value="0" id="rotRange"><p style="color:var(--muted);text-align:center">${t().rotateHint}</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn btn-p btn-s" onclick='addToCart(${JSON.stringify(d).replace(/'/g,"&#39;")});closeAll();openDrawer()'>${t().addCart} - ${money(d.price)}</button>
+ <button class="btn btn-o btn-s" id="spinBtn">↻ 360°</button></div>`;
+ showModal("viewModal");const m=$("mannequin"),r=$("rotRange");
+ const set=v=>{m.style.transform=`rotateY(${v}deg)`;r.value=v};
+ r.oninput=()=>set(r.value);
+ let drag=null;m.onpointerdown=e=>drag=e.clientX;m.onpointermove=e=>{if(drag!==null){set(Math.max(-70,Math.min(70,+r.value+(e.clientX-drag)/3)));drag=e.clientX}};
+ addEventListener("pointerup",()=>drag=null,{once:true});
+ $("spinBtn").onclick=()=>{let v=0;const iv=setInterval(()=>{v+=6;set(Math.sin(v*Math.PI/180)*70);if(v>=360){clearInterval(iv);set(0)}},24)};}
+function openTech(d){if(!d)return;$("viewTitle").textContent=t().techH;
+ const rows=lang==="fr"?[["Modèle",d.name],["Type",d.type],["Tissu",d.fabric],["Couleur",d.color],["Taille",d.size||"M"],["Style",d.style||"-"],["Quantité",d.qty||1],["Manches",d.sleeve||"normal"],["Mesures",d.measurements||"Standard "+(d.size||"M")],["Prix démo",money(d.price)]]
+ :[["Model",d.name],["Type",d.type],["Fabric",d.fabric],["Colour",d.color],["Size",d.size||"M"],["Style",d.style||"-"],["Quantity",d.qty||1],["Sleeves",d.sleeve||"normal"],["Measurements",d.measurements||"Standard "+(d.size||"M")],["Demo price",money(d.price)]];
+ $("viewBody").innerHTML=`<div style="text-align:center">${garmentSVG(d)}</div><table class="tech">${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table><p style="color:var(--muted)">${t().techNote}</p>`;
+ showModal("viewModal");}
+</script>
+<script>
+/* Mela assistant - scripted demo, rule based */
+const A={en:{hello:"Hello, I am Mela, your AI fashion assistant ✦ (demo version, prices and orders are simulated).",first:"One single piece or your own brand?",piece:"One single piece",brand:"My own brand",
+pieceSteps:[
+ ["type","Lovely. What type of piece do you dream of?",["Dress","Hoodie","Blazer","Shirt","Skirt","Abaya"]],
+ ["occasion","For which occasion?",["Wedding","Everyday","Work","Party","Photoshoot"]],
+ ["style","Which style feels like you?",["Elegant","Minimal","Streetwear","Romantic","Bold","Classic"]],
+ ["size","What is your size? If you do not know, tell me the brand and size of clothes you already wear, for example: Zara M.",["XS","S","M","L","XL","I do not know my size"]],
+ ["fabric","Which fabric do you love?",["Silk","Cotton","Satin","Linen","Denim","Velvet"]],
+ ["color","Which colour?",["Pink","Fuchsia","Black","White","Red","Gold","Lavender"]],
+ ["measurements","Your measurements help the perfect fit. Give chest, waist, hips in cm, for example 90-70-95, or tap Skip.",["Skip"]],
+ ["budget","What is your budget? (demo prices, nothing is charged)",["Under 80","80 to 150","150 to 300","No limit"]],
+ ["date","When do you need it?",["In 2 weeks","In 1 month","No hurry"]]],
+brandSteps:[
+ ["universe","Beautiful project. What is your brand universe?",["Elegant women","Streetwear","Modest fashion","Kids","Unisex basics"]],
+ ["target","Who will wear your brand?",["Young women","Creators","Working women","Everyone"]],
+ ["budget","What launch budget do you imagine? (demo, nothing is charged)",["Under 500","500 to 2000","2000 and more"]],
+ ["brandName","What name do you dream of for your brand? Or tap: Surprise me.",["Surprise me"]],
+ ["identity","Which visual identity?",["Pink and gold","Black and white","Beige minimal","Bold colours"]],
+ ["collection","Your first collection: how many pieces?",["3 pieces","5 pieces","10 pieces"]]],
+sizeUnknown:"No problem. Tell me a brand you wear and its size, for example: H&M 38, Zara M, or your usual jeans size.",
+sizeEst:s=>"Thank you. Based on that, I estimate your size as "+s+". We will confirm with measurements before production.",
+designing:"I am designing 3 concepts for you... ✦",
+done:d=>"Here are your 3 concepts. Tap one to select it, then ask me to modify it with a simple sentence, for example: longer sleeves, darker, add a belt.",
+brandDone:d=>"Here is your brand starter kit: name, identity and first collection concepts. Tap a concept, or ask me to modify it, for example: darker, more gold.",
+summary:s=>"Your project: "+s,
+actions:"What next?",modOk:"Done ✦ Here is the updated design. Anything else? Longer or shorter sleeves, darker, lighter, add a belt...",
+humanBtn:"Talk to a human",restart:"Start again",orderDemo:"Order (demo)",trackDemo:"Track my demo order",
+fallback:"I noted that. Let us continue your creation.",
+logoLine:n=>"Logo concept: an elegant monogram for "+n+", in your identity colours. Original creation, no copying.",
+launch:"Launch plan (demo): identity, first collection, photos, online shop, production on demand and delivery managed by Mela Modeline to your clients."},
+fr:{hello:"Bonjour, je suis Mela, votre assistante mode IA ✦ (version démo, prix et commandes simulés).",first:"Une seule pièce ou votre propre marque ?",piece:"Une seule pièce",brand:"Ma propre marque",
+pieceSteps:[
+ ["type","Avec plaisir. Quel type de pièce rêvez-vous ?",["Robe","Hoodie","Blazer","Chemise","Jupe","Abaya"]],
+ ["occasion","Pour quelle occasion ?",["Mariage","Quotidien","Travail","Soirée","Shooting photo"]],
+ ["style","Quel style vous ressemble ?",["Élégant","Minimal","Streetwear","Romantique","Audacieux","Classique"]],
+ ["size","Quelle est votre taille ? Si vous ne savez pas, dites-moi la marque et la taille de vêtements que vous portez déjà, par exemple : Zara M.",["XS","S","M","L","XL","Je ne connais pas ma taille"]],
+ ["fabric","Quel tissu aimez-vous ?",["Soie","Coton","Satin","Lin","Denim","Velours"]],
+ ["color","Quelle couleur ?",["Rose","Fuchsia","Noir","Blanc","Rouge","Doré","Lavande"]],
+ ["measurements","Vos mesures aident la coupe parfaite. Donnez poitrine, taille, hanches en cm, par exemple 90-70-95, ou touchez Passer.",["Passer"]],
+ ["budget","Quel est votre budget ? (prix démo, rien n'est encaissé)",["Moins de 80","80 à 150","150 à 300","Sans limite"]],
+ ["date","Pour quand en avez-vous besoin ?",["Dans 2 semaines","Dans 1 mois","Pas pressée"]]],
+brandSteps:[
+ ["universe","Beau projet. Quel est l'univers de votre marque ?",["Femme élégante","Streetwear","Mode pudique","Enfants","Basiques unisexes"]],
+ ["target","Qui portera votre marque ?",["Jeunes femmes","Créatrices","Femmes actives","Tout le monde"]],
+ ["budget","Quel budget de lancement imaginez-vous ? (démo, rien n'est encaissé)",["Moins de 500","500 à 2000","2000 et plus"]],
+ ["brandName","Quel nom rêvez-vous pour votre marque ? Ou touchez : Surprends-moi.",["Surprends-moi"]],
+ ["identity","Quelle identité visuelle ?",["Rose et doré","Noir et blanc","Beige minimal","Couleurs audacieuses"]],
+ ["collection","Votre première collection : combien de pièces ?",["3 pièces","5 pièces","10 pièces"]]],
+sizeUnknown:"Pas de problème. Dites-moi une marque que vous portez et sa taille, par exemple : H&M 38, Zara M, ou votre taille de jean habituelle.",
+sizeEst:s=>"Merci. D'après cela, j'estime votre taille à "+s+". Nous confirmerons avec les mesures avant production.",
+designing:"Je dessine 3 concepts pour vous... ✦",
+done:d=>"Voici vos 3 concepts. Touchez-en un pour le sélectionner, puis demandez-moi de le modifier avec une simple phrase, par exemple : manches plus longues, plus foncé, ajouter une ceinture.",
+brandDone:d=>"Voici votre kit de démarrage de marque : nom, identité et concepts de première collection. Touchez un concept, ou demandez une modification, par exemple : plus foncé, plus de doré.",
+summary:s=>"Votre projet : "+s,
+actions:"Et ensuite ?",modOk:"C'est fait ✦ Voici le design mis à jour. Autre chose ? Manches plus longues ou plus courtes, plus foncé, plus clair, ajouter une ceinture...",
+humanBtn:"Parler à un humain",restart:"Recommencer",orderDemo:"Commander (démo)",trackDemo:"Suivre ma commande démo",
+fallback:"C'est noté. Continuons votre création.",
+logoLine:n=>"Concept de logo : un monogramme élégant pour "+n+", aux couleurs de votre identité. Création originale, sans copie.",
+launch:"Plan de lancement (démo) : identité, première collection, photos, boutique en ligne, production à la demande et livraison gérées par Mela Modeline jusqu'à vos clientes."}};
+let chat={started:false,path:null,step:0,data:{},designs:[],awaitSize:false,done:false};
+function saveChat(){store.set("mm_chat",{path:chat.path,data:chat.data,done:chat.done})}
+function toggleChat(open){$("chat").classList.toggle("open",open);if(open&&!chat.started)startAssistant()}
+function scrollMsgs(){$("msgs").scrollTop=$("msgs").scrollHeight}
+function botMsg(html,quick){const m=document.createElement("div");m.className="msg bot";m.innerHTML=html;$("msgs").appendChild(m);
+ if(quick&&quick.length){const q=document.createElement("div");q.className="quick";
+  quick.forEach(x=>{const b=document.createElement("button");b.textContent=x;b.onclick=()=>answer(x);q.appendChild(b)});$("msgs").appendChild(q)}
+ scrollMsgs();return m}
+function meMsg(txt){const m=document.createElement("div");m.className="msg me";m.textContent=txt;$("msgs").appendChild(m);scrollMsgs()}
+function botSay(txt,quick){const dots=botMsg('<span class="typing-dots"><span></span><span></span><span></span></span>');
+ setTimeout(()=>{dots.remove();botMsg(esc(txt),quick)},650)}
+function startAssistant(path){$("chat").classList.add("open");
+ if(!chat.started){chat.started=true;botSay(A[lang].hello);
+  setTimeout(()=>{if(path)choosePath(path);else botSay(A[lang].first,[A[lang].piece,A[lang].brand])},750)}
+ else if(path&&!chat.path)choosePath(path);
+ else if(path&&chat.done){resetChat();setTimeout(()=>choosePath(path),300)}}
+function resetChat(){chat={started:true,path:null,step:0,data:{},designs:[],awaitSize:false,done:false};$("msgs").innerHTML="";botSay(A[lang].hello);setTimeout(()=>botSay(A[lang].first,[A[lang].piece,A[lang].brand]),700)}
+function choosePath(path){chat.path=path;chat.step=0;meMsg(path==="piece"?A[lang].piece:A[lang].brand);nextStep()}
+function steps(){return chat.path==="brand"?A[lang].brandSteps:A[lang].pieceSteps}
+function nextStep(){const st=steps();
+ if(chat.step>=st.length)return finishDesigns();
+ const s=st[chat.step];botSay(s[1],s[2])}
+function estimateSize(txt){const s=txt.toUpperCase();
+ if(/\bXS\b|34/.test(s))return"XS";if(/\bS\b|36/.test(s))return"S";if(/\bM\b|38|40/.test(s))return"M";
+ if(/\bL\b|42|44/.test(s))return"L";if(/XL|46|48/.test(s))return"XL";
+ const j=s.match(/\b(2[4-9]|3[0-6])\b/);if(j){const n=+j[1];return n<=26?"XS":n<=28?"S":n<=30?"M":n<=33?"L":"XL"}return"M"}
+function answer(txt){if(!txt)return;meMsg(txt);
+ if(isCopy(txt)){botSay(t().errCopy);return}
+ if(!chat.path){if(/brand|marque/i.test(txt))return choosePathSilent("brand");if(/piece|pièce/i.test(txt))return choosePathSilent("piece");
+  botSay(A[lang].first,[A[lang].piece,A[lang].brand]);return}
+ if(chat.done)return modify(txt);
+ if(chat.awaitSize){chat.awaitSize=false;chat.data.size=estimateSize(txt);botSay(A[lang].sizeEst(chat.data.size));
+  chat.step++;setTimeout(nextStep,800);saveChat();return}
+ const st=steps(),key=st[chat.step][0];
+ if(key==="size"&&/know|connais|don't|ne sais/i.test(txt)){chat.awaitSize=true;botSay(A[lang].sizeUnknown);return}
+ chat.data[key]=txt;chat.step++;saveChat();nextStep()}
+function choosePathSilent(p){chat.path=p;chat.step=0;nextStep()}
+function sendChat(){const v=$("chatInput").value.trim();if(!v)return;$("chatInput").value="";answer(v)}
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
+function finishDesigns(){chat.done=true;saveChat();const d=chat.data;
+ const isBrand=chat.path==="brand";
+ if(isBrand&&(/surprise|surprends/i.test(d.brandName||"")))d.brandName=["Mela Studio","Rosalia","Lina Mode","Atelier Amel"][Math.floor(Math.random()*4)];
+ const spec=isBrand?{kind:"brand",type:t().types[0],fabric:t().fabrics[0],color:/noir|black/i.test(d.identity||"")?t().colors[2]:/beige/i.test(d.identity||"")?t().colors[9]:t().colors[1],size:"M",style:d.universe||"",qty:parseInt(d.collection)||3,prompt:d.brandName||""}
+ :{type:d.type||t().types[0],fabric:d.fabric||t().fabrics[1],color:d.color||t().colors[0],size:d.size||"M",style:d.style||"",qty:1,measurements:d.measurements&&!/skip|passer/i.test(d.measurements)?d.measurements:"",prompt:Object.values(d).join(", ")};
+ parsePrompt(spec.prompt,spec);if(!isBrand){spec.type=d.type||spec.type;spec.fabric=d.fabric||spec.fabric;spec.color=d.color||spec.color;spec.size=d.size||"M"}
+ chat.designs=makeDesigns(spec);selectedDesign=chat.designs[0];currentDesigns=chat.designs;bump("designs");
+ const summary=isBrand?`${d.brandName} · ${d.universe} · ${d.target} · ${d.identity} · ${d.collection}`
+ :`${d.type} · ${d.occasion} · ${d.style} · ${d.fabric} · ${d.color} · ${d.size} · ${d.budget} · ${d.date}`;
+ botSay(A[lang].designing);
+ setTimeout(()=>{botMsg(esc(A[lang].summary(summary)));
+  if(isBrand){botMsg(esc(A[lang].logoLine(d.brandName)));botMsg(esc(A[lang].launch))}
+  botMsg(esc(isBrand?A[lang].brandDone():A[lang].done())+`<div class="designs">${chat.designs.map((x,i)=>designCard(x,`chatSelect(${i})`)).join("")}</div>`);
+  chatActions();saveProject(chat.designs[0]);},1300)}
+function chatActions(){botMsg(esc(A[lang].actions),[]);
+ const q=document.createElement("div");q.className="quick";
+ [[t().view3d,()=>open3D(selectedDesign)],[t().addCart,()=>{addToCart(selectedDesign);openDrawer()}],[A[lang].orderDemo,()=>{addToCart(selectedDesign);openCheckout()}],[t().share,shareSelected],[t().techSheet,()=>openTech(selectedDesign)],[A[lang].trackDemo,trackDemo],[A[lang].humanBtn,()=>botSay(t().humanMsg)],[A[lang].restart,resetChat]]
+ .forEach(([label,fn])=>{const b=document.createElement("button");b.textContent=label;b.onclick=fn;q.appendChild(b)});
+ $("msgs").appendChild(q);scrollMsgs()}
+function chatSelect(i){selectedDesign=chat.designs[i];toast(selectedDesign.name+" ✦");
+ botMsg(`<div class="designs">${chat.designs.map((x,x2)=>designCard(x,`chatSelect(${x2})`)).join("")}</div>`);chatActions()}
+function trackDemo(){const orders=store.get("mm_orders",[]);
+ if(!orders.length){botSay(lang==="fr"?"Aucune commande démo pour le moment. Commandez un design et je suivrai sa livraison ici.":"No demo order yet. Order a design and I will track its delivery here.");return}
+ botMsg(esc(t().trackH+" - "+orders[0].num)+`<ul class="timeline">${t().trackSteps.map((s,i)=>`<li class="${i<2?"done":""}">${esc(s)}</li>`).join("")}</ul>`)}
+function modify(txt){const s=txt.toLowerCase();let changed=false;const d=selectedDesign||chat.designs[0];if(!d)return;
+ if(/longer sleeve|manches plus longues|manches longues/.test(s)){d.sleeve="long";changed=true}
+ if(/shorter sleeve|manches plus courtes|manches courtes/.test(s)){d.sleeve="short";changed=true}
+ if(/belt|ceinture/.test(s)){d.belt=true;changed=true}
+ if(/darker|plus fonc/.test(s)){const order=t().colors;d.color=order[Math.min(order.length-1,order.indexOf(d.color)+1)]||d.color;changed=true}
+ if(/lighter|plus clair/.test(s)){const order=t().colors;d.color=order[Math.max(0,order.indexOf(d.color)-1)]||d.color;changed=true}
+ if(/pink|rose/.test(s)){d.color=t().colors[0];changed=true}
+ if(/gold|doré|dore/.test(s)){d.color=t().colors[6];changed=true}
+ if(/black|noir/.test(s)){d.color=t().colors[2];changed=true}
+ if(/human|humain/.test(s)){botSay(t().humanMsg);return}
+ if(/track|suivi|livraison/.test(s)){trackDemo();return}
+ if(changed){chat.designs=chat.designs.map(x=>x.id===d.id?d:x);selectedDesign=d;
+  botMsg(esc(A[lang].modOk)+`<div class="designs">${designCard(d,"")}</div>`);chatActions()}
+ else botSay(A[lang].fallback+" "+(lang==="fr"?"Essayez : manches plus longues, plus foncé, ajouter une ceinture.":"Try: longer sleeves, darker, add a belt."))}
+/* language + currency */
+$("langSel").value=lang;$("curSel").value=currency;
+$("langSel").onchange=e=>{lang=e.target.value;store.set("mm_lang",lang);renderStatic();startTyping()};
+$("curSel").onchange=e=>{currency=e.target.value;store.set("mm_cur",currency);renderStatic()};
+renderStatic();startTyping();
+</script>
 </body>
 </html>
